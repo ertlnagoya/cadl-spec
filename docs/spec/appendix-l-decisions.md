@@ -430,8 +430,13 @@ verifier MUST also report:
   allows in one amendment. A proposal that no decision adopts may lie
   outside them: the record shows what was proposed, and its checks show
   that it was turned down; a verifier reports it as not amendable.
+  A change whose `layer` is null and whose `parameter` names no
+  parameter of K.3 is a structural change (K.7), named by a location
+  such as `contracts.EMERGENCY_GEOFENCE`; it is allowed when the version
+  in force declares `amendment.structure`.
 - **L-11** The decider of a decision that adopts a proposal is the
-  authority of K.3 for each parameter it changes (the party whose
+  authority of K.3 for each parameter it changes and the authority of
+  `amendment.structure` for each structural change (the party whose
   `actor` is `decided_by:`), or acts on behalf of that party
   (`on_behalf_of`), or the decision has `procedure` `override`. The
   voters whose votes decide are parties whose `actor` is in `voters:`.

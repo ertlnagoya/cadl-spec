@@ -81,6 +81,10 @@ declarations (K.4), and applies them as K.11 says.
 - Its **authority** is the actor or role whose decision adopts an
   amendment of it: alone (`procedure: single`) or by the votes of
   `voters:` with a `quorum:` (`procedure: vote`).
+- A **structural change** is a change of the rules that no declared
+  parameter explains (K.7): a contract, a norm, an actor, or a state
+  that is added, removed, or changed otherwise. Its authority is the
+  authority of `amendment.structure`, when the version declares one.
 - A **version** of a model is one file. Its identity is `sos.version`.
   It **takes effect** at a period or at an instant, and stays in force
   until the next version takes effect. It **replaces** the version that
@@ -110,6 +114,7 @@ amendment_block = [ "previous:"     , scalar ] ,
                   [ "transitional:" , transitional_block ] ,
                   [ "decisions:"    , { "-" , decision_def } ] ,
                   [ "layers:"       , { layer , ":" , authority } ] ,
+                  [ "structure:"    , authority ] ,
                   [ "parameters:"   , { "-" , param_def } ] ;
 
 layer           = "rule" | "contract" | "regulation" ;
@@ -160,6 +165,16 @@ at least `quorum:` of `voters:` vote for it; without `voters:` the
 voters are outside the model. The layer itself has no further meaning
 in this version: it groups the parameters and gives them a default
 authority.
+
+`structure:` is the authority of a structural change: the actor whose
+decision adopts a change that no declared parameter explains, with the
+keys of the authority of a layer. It says who decides such a change,
+not what the change may be. Without `structure:`, the declaration names
+no authority for a structural change, and such a change is outside the
+declared amendability (K.7). For example, a regulation whose values are
+set by an agency within limits set by a legislature declares the values
+as parameters decided by the agency, and `structure: { decided_by:
+LEGISLATURE }` for the contracts and norms that only a statute adds.
 
 The declaration bounds amendments. It is not a constraint on the
 system while it runs: a regime binding
@@ -341,7 +356,8 @@ following as errors.
   without an index) or a role of an actor; every item of `voters:` names
   an actor.
   A layer of `layers:` is one of `rule`, `contract`, `regulation`, and
-  its authority has `decided_by:`. `procedure: vote` has a positive
+  its authority has `decided_by:`. `structure:` is an authority with
+  `decided_by:` and no other keys than those of an authority. `procedure: vote` has a positive
   `quorum:`, no larger than the number of `voters:` when they are all
   actors without an index; `quorum:` and `voters:` are given only with
   `procedure: vote`. Every parameter has an authority, its own or that
@@ -424,9 +440,19 @@ at their locations, each within the bounds of its old declaration:
    processor SHOULD add, as a warning, which switching instances it
    affects, without counting it as a second error.
 
+When the old version declares `structure:`, a change of the rules that
+items 1 and 2 do not explain is a structural change of that authority:
+it respects the declared amendability, and a processor MUST report it
+as a warning that names the authority (`structural_change` in
+`cadl amend-diff`). A changed declared parameter is still held to items
+1 and 2, and items 4 and 5 still apply. Which actor decided a
+structural change cannot be seen in the two versions; a decision record
+checks it against the authority (Appendix L, L-11).
+
 A change of the declaration itself (a parameter's layer, authority,
-range, step, or locations, a parameter that is added) is not covered by
-the declaration, and a processor SHOULD report it. A change of a
+range, step, or locations, a parameter that is added, a change of
+`structure:`) is not covered by the declaration, and a processor SHOULD
+report it. A change of a
 section that is not a rule SHOULD be reported. For every contract with
 norms whose running instances switch, whether or not its text changes,
 a processor SHOULD report what F.6 does to its norms, as
@@ -462,6 +488,10 @@ each parameter carries its resolved authority.
   ]
 }
 ```
+
+When the file declares `structure:`, the addition has the key
+`structure` with its authority (`decided_by`, `procedure`, `quorum`,
+`voters`), as for a parameter; without it the key is absent.
 
 The entries of `metrics` of the core IR keep `id`, `formula`, and
 `target` only; the additions are under `amendment.metrics`. The key is
