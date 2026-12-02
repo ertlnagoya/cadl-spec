@@ -281,3 +281,5 @@ description: "References cited in the CADL specification."
 [138] Object Management Group, "Systems Modeling API and Services, Version 1.0," formal/26-03-04, Sept. 2025, https://www.omg.org/spec/SystemsModelingAPI/1.0.
 
 [139] A. Sorici, G. Picard, O. Boissier, A. Santi, and J. F. Hübner, "Multi-Agent Oriented Reorganisation within the JaCaMo infrastructure," in Proc. 3rd Int. Workshop on Infrastructures and Tools for Multiagent Systems (ITMAS 2012), Valencia, Spain, pp. 135-148, 2012, https://riunet.upv.es/handle/10251/16889.
+
+[140] Information-technology Promotion Agency, Japan (IPA) and Center for Joint Research on Law and Policy, Graduate School of Law, Kyoto University (KILAP), "AI jidai no ruru (ho, hyojun) to sofutowea enjiniaringu ni kansuru kyodo chosa kenkyu hokokusho" [Joint research report on the rules (laws and standards) and software engineering in the age of AI], Mar. 2026, https://www.ipa.go.jp/digital/kaihatsu/rcu1hd000000a8xl-att/rules-and-softwareengineering-report.pdf (accessed Dec. 2026).

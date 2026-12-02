@@ -110,6 +110,7 @@ the order below, but each chapter is also self-contained.
 - **[Appendix J — Grounding of the Institutional Parameters](./appendix-j-grounding.md)** — Indices for α and β and a coverage measure for incentives, derived from the norms of a contract; their comparison with the declared values; and the payoff term of a sanction.
 - **[Appendix K — Amendment of a Model](./appendix-k-amendment.md)** — Amendable parameters, versions of a model with their effective times and transitional rules, metric targets that change over time, and references to records of human decisions.
 - **[Appendix L — Decision Records](./appendix-l-decisions.md)** — A file format for the record of how amendments were decided: parties, proposals, measurements, votes, recommendations, decisions and their basis, follow-ups, and a hash chain.
+- **[Appendix M — Interests and Legal Basis](./appendix-m-purpose.md)** — The sources a model rests on with their periods in force, the interests its norms protect with metrics as benchmarks, the interests and basis of every norm, the comparison of two versions, and the impact of a change of a source.
 - **[Glossary](./glossary.md)** — Terms used throughout the specification.
 
 ## Suggested Reading Paths
@@ -198,6 +199,13 @@ Version 0.2 is valid under Version 0.3 and is read the same way.
   defines the payoff term of the sanction of a norm. The reference
   implementation provides it from `cadl` 0.3.23
   (`cadl norms-indices`).
+- **Purpose extension**: `purpose: 0.1`
+  ([Appendix M](./appendix-m-purpose.md)) declares the sources the
+  norms rest on and the interests they protect, finds norms without a
+  purpose or a basis and citations of provisions not in force, and
+  compares the interests and the basis of two versions. The reference
+  implementation provides it from `cadl` 0.3.52
+  (`cadl purpose-report`, `cadl purpose-impact`).
 
 Version 0.2 reconciled the text of Version 0.1 with the reference
 implementation. The changes that affect how a Version 0.1 file is read are:

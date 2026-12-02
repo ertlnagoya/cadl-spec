@@ -117,7 +117,9 @@ sos_body    = "name:" , text ,
               [ "codegen:"      , { "-" , codegen_def } ] ,
               [ "motivation:"   , motivation_block ] ,
               [ "model:"        , model_block ] ,          (* Appendix H *)
-              [ "amendment:"    , amendment_block ] ;      (* Appendix K *)
+              [ "amendment:"    , amendment_block ] ,      (* Appendix K *)
+              [ "sources:"      , { "-" , source_def } ] ,      (* Appendix M *)
+              [ "interests:"    , { "-" , interest_def } ] ;    (* Appendix M *)
 sos_type    = "Directed" | "Acknowledged" | "Collaborative" | "Virtual" ;
 extension_decl = hyphen_name , ":" , scalar ;
 ```
@@ -127,7 +129,7 @@ semantic version string such as `"1.0.0"`.
 
 **Extension points.** `extensions:` declares the language extensions a
 file relies on, each as a name and a version (for example
-`- sos-dsl: 0.1`). Eight extensions are defined; all but the last have a
+`- sos-dsl: 0.1`). Nine extensions are defined; all but the last have a
 name that can be declared:
 
 - the SoS-DSL extension ([Appendix E](./appendix-e-sos-dsl.md)),
@@ -162,6 +164,12 @@ name that can be declared:
   (amendable parameters, the version and its transitional provisions,
   decision records) and the keys `schedule:` and `measure:` to
   `metric_def` (A.3);
+- the purpose extension
+  ([Appendix M](./appendix-m-purpose.md)), declared as `purpose` with
+  version `0.1`, which requires `norms` and adds the keys `sources:` and
+  `interests:` to `sos_body`, the keys `serves:` and `basis:` to
+  `contract_def` (A.4) and to a norm, and the key `basis:` to
+  `metric_def` (A.3) and to an amendable parameter;
 - the motivation extension ([Appendix C](./appendix-c-motivation.md)),
   which defines `motivation_block`. It has no `extensions:` name in
   v0.3 and is used simply by writing a `motivation:` block.
@@ -617,6 +625,7 @@ Keys of the structure, by the block in which they are recognised.
 | strategic model (Appendix I) | `model` (`players` `profiles` `compliance` `payoffs` `equilibria`); command `owner`; property and regime map `profile`; the keys of each entry are listed in I.2 |
 | amendment (Appendix K) | `sos` `amendment` (`previous` `effective` `transitional` `decisions` `layers` `parameters`); metric `schedule` (`from` `target` `decision`), `measure` (`window` `every` `aggregate` `runs` `across_runs` `description` `decision`); the keys of each entry are listed in K.3 to K.5 |
 | grounding (Appendix J) | contract `grounding` (`items` `tolerance`); norm `shares`, `on_fulfilment` (`reward` `magnitude`), `on_violation` (`magnitude`); payoff term `sanction_of` `reward_of` |
+| purpose (Appendix M) | `sos` `sources` (`id` `title` `kind` `jurisdiction` `uri` `in_force` (`from` `until`) `delegated_by`), `interests` (`id` `text` `kind` `holder` `basis` `benchmarks` `unmeasured`); contract and norm `serves` `basis`; metric and amendable parameter `basis`; basis entry `source` `provision` `role` `note` |
 | `authority` | `decision_scope` `decision_holder` `beta` `mode` |
 | `information` | `alpha` `views` `sharing` |
 | `incentives` | `type` `lambda` `rules` |
@@ -640,8 +649,9 @@ Enumerated values: `Directed` `Acknowledged` `Collaborative` `Virtual`
 [Appendix G](./appendix-g-agents.md),
 [Appendix H](./appendix-h-stochastic.md),
 [Appendix I](./appendix-i-games.md),
-[Appendix J](./appendix-j-grounding.md), and
-[Appendix K](./appendix-k-amendment.md).
+[Appendix J](./appendix-j-grounding.md),
+[Appendix K](./appendix-k-amendment.md), and
+[Appendix M](./appendix-m-purpose.md).
 
 ## A.12 Reference implementation status (`cadl` 0.3) {/* #a12-reference-implementation-status-v03 */}
 
