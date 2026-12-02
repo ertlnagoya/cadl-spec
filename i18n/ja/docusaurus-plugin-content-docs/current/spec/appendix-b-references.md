@@ -283,3 +283,5 @@ description: "CADL仕様書が引用する参考文献の一覧。"
 [138] Object Management Group, "Systems Modeling API and Services, Version 1.0," formal/26-03-04, Sept. 2025, https://www.omg.org/spec/SystemsModelingAPI/1.0.
 
 [139] A. Sorici, G. Picard, O. Boissier, A. Santi, and J. F. Hübner, "Multi-Agent Oriented Reorganisation within the JaCaMo infrastructure," in Proc. 3rd Int. Workshop on Infrastructures and Tools for Multiagent Systems (ITMAS 2012), Valencia, Spain, pp. 135-148, 2012, https://riunet.upv.es/handle/10251/16889.
+
+[140] 独立行政法人情報処理推進機構（IPA），京都大学大学院法学研究科法政策共同研究センター（KILAP），「AI 時代のルール（法・標準）とソフトウェアエンジニアリングに関する共同調査研究報告書」，2026年3月，https://www.ipa.go.jp/digital/kaihatsu/rcu1hd000000a8xl-att/rules-and-softwareengineering-report.pdf （2026年12月参照）.
