@@ -57,7 +57,7 @@ For the robot delivery of this textbook:
 - ✓ (4) the delivery throughput of the fleet is something no single robot can produce alone.
 - △ (5) the robot count is fixed in our scenario, but the simulator supports changing it.
 
-Because (2) is weak, this subject sits closer to a problem of controlling several robots in parallel than to a textbook SoS. It is still a manageable size for practising how contracts govern behaviour. A domain where managerial independence clearly holds, such as food delivery, is the subject of Course C, which follows this textbook (Chapter 11).
+Because (2) is weak, this subject sits closer to a problem of controlling several robots in parallel than to a textbook SoS. It is still a manageable size for practising how contracts govern behaviour. A domain where managerial independence clearly holds, such as food delivery, is the subject of Course C, which follows this textbook (Chapter 12).
 
 ## 1.4 The four types of SoS
 

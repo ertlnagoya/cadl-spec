@@ -96,4 +96,19 @@ The terms used in this textbook, grouped by topic. The right-hand column gives t
 | **C-SoS** | The name of the simulator's operating mode (short for Collaborative SoS). Unrelated to the `type:` of a CADL file | 2.2 |
 | **`cadl_config.json`** | The road network (11 nodes, 17 edges), the robot count and the NATS settings. Read by both the arbitrator and Unity | 8.4 |
 
+## A.6 Purposes and legal basis (Chapter 11)
+
+| Term | Meaning | Sections |
+| --- | --- | --- |
+| **SDS** (software-defined service) | A service whose behaviour is decided by software that is updated continuously, while the rules it follows change more slowly | 11.2 |
+| **LE4SDS** | The cycle purpose → benchmark → implementation → evidence → evaluation → update, proposed for the rules of an SDS [10] | 11.2 |
+| **Norm** (Appendix F) | A rule of the norms extension: an obligation, permission, prohibition or power of one bearer, written under `norms:` of a contract | 11.2 |
+| **Power** | A norm whose exercise changes the norms in force; `effects.activate` names the obligations it creates | 11.2 |
+| **Interest** (`interests:`) | A value that norms protect. `kind: legal` (the default) is protected by law; `kind: stakeholder` is the interest of a party | 11.2 |
+| **Benchmark** | A metric named in `benchmarks:` of an interest, which measures how well the interest is protected | 11.2 |
+| **`serves:`** | The interests a contract or norm protects. A norm without it takes its contract's; the norms a power activates also serve the power's interests | 11.2 |
+| **Source** (`sources:`) | One version of a document that norms rest on (statute, regulation, internal rule, …), with the period in which it is in force | 11.2 |
+| **`basis:`** | The source, provision and role (`direct`, `delegated`, `interpretation`, `finding`) a contract, norm, interest, metric or parameter rests on | 11.2 |
+| **Impact list** | What a change of a source or provision may affect, printed by `cadl purpose-impact` | 11.3 |
+
 Numbered references are listed in [Appendix D](appendix-d-references.md).
