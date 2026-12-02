@@ -1,14 +1,14 @@
 ---
 sidebar_position: 11
 sidebar_label: "11 — Purposes and legal basis"
-title: "Chapter 11 — Purposes and legal basis: CADL for a software-defined service"
+title: "Chapter 11 — Purposes and legal basis: CADL for a software-defined society"
 ---
 
-# Chapter 11 — Purposes and legal basis: CADL for a software-defined service
+# Chapter 11 — Purposes and legal basis: CADL for a software-defined society
 
 Chapters 4–9 wrote the rules of a delivery system and checked a simulation against them. They did
-not say *why* each rule is there, nor *which law or internal rule* it comes from. When a service is
-defined by software and the laws and standards it follows change while it runs, both questions have
+not say *why* each rule is there, nor *which law or internal rule* it comes from. When the rules of
+a service are implemented in software and the laws and standards behind them change while it runs, both questions have
 to be answered from the model itself. This chapter shows how the purpose extension of the
 specification ([Appendix M](../spec/appendix-m-purpose.md)) records them, on a bundled example of
 driverless vehicles and emergency responders, and then asks you to annotate your own delivery
@@ -19,8 +19,8 @@ class ([Appendix C](appendix-c-teaching.md)).
 
 **In the procedure:**
 
-- What a software-defined service (SDS) is and why its rules must be traceable to their purpose and
-  their source.
+- What a software-defined society (SDS) is and why the rules implemented in software must be
+  traceable to their purpose and their source.
 - The four keys of the purpose extension: `sources:`, `interests:`, `serves:` and `basis:`.
 - How to read `cadl purpose-report`, `cadl purpose-impact` and the Appendix M findings of
   `cadl amend-diff`.
@@ -33,14 +33,17 @@ class ([Appendix C](appendix-c-teaching.md)).
 
 ## 11.2 Background
 
-### Software-defined services and the rules they follow
+### A software-defined society and the rules it follows
 
-In a **software-defined service (SDS)**, what a service does for people (dispatching deliveries,
-directing driverless vehicles away from an emergency scene) is decided by software, and the software
-is updated continuously. The rules the service must follow change too, but much more slowly: a
-release of the software takes days, an amendment of a law takes years. A joint report of IPA and
-KILAP on the rules of the AI era and software engineering [10] proposes to close this gap with a
-cycle that runs like a DevOps pipeline, which it calls **LE4SDS** (Legal Engineering for SDS):
+A joint report of IPA and KILAP on the rules (laws and standards) of the AI era and software
+engineering [10] calls a **software-defined society (SDS)** one in which the rules of social
+institutions and public services are implemented and operated in software, and keep adapting as the
+law, the operation and the environment change. Services such as dispatching deliveries, or directing
+driverless vehicles away from an emergency scene, are its parts: what they do is decided by software
+that is updated continuously. The rules they must follow change too, but much more slowly: the
+report observes that software is improved every week or every day, while making or amending a law
+usually takes years. To close this gap it proposes **LE4SDS** (Legal Engineering for Software-Defined
+Society), built around a cycle that it calls isomorphic to DevOps:
 
 ```mermaid
 flowchart LR
@@ -57,7 +60,7 @@ Two ideas of the report matter for this chapter.
 - **Design from the protected interest.** A rule exists to protect something: the safety of an
   emergency scene, the reach of a human in real time. The report puts the interest and a benchmark
   that measures it first, and the technical means second. A rule whose interest is not written down
-  cannot be evaluated, and a rule that protects nothing cannot be noticed.
+  cannot be evaluated, and a rule that protects nothing goes unnoticed.
 - **Traceability to the source.** Every rule implemented in software should point to the provision,
   the version of the provision and the reading it rests on. When the law changes, the rules that
   rest on the changed provision can then be found.
@@ -347,7 +350,8 @@ protects `scene_access` no worse than the old one?
    and a structural change (Appendix K).
 2. Make a version 3: copy `av_v2.cadl` to `av_v3.cadl`, set `version: "3"`, `previous: "2"` and
    `effective: { at: "2029-01-01" }`, and change the `severity` of `answer_call` from `Critical` to
-   `Major`. Run `cadl amend-diff av_v2.cadl av_v3.cadl`. You should get:
+   `Major`. Run `cadl amend-diff av_v2.cadl av_v3.cadl`. Besides a warning of Appendix K (the
+   severity is a structural change), you should get:
 
    ```text
      warning  contracts.RESPONDER_HOTLINE.norms.answer_call: on_violation changed under the same basis veh38751_sb1246 (b)(1)(B): a change of interpretation or of the model; record why (Appendix L) (Appendix M, M-16)

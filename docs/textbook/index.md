@@ -16,7 +16,7 @@ title: "Introduction"
 
 ## How this textbook is organised
 
-This textbook is Course A of the CADL hands-on materials. It walks once through the whole toolchain on a robot-delivery system and adds, at the end of Chapters 4–9, the exercises of a five-session class on the same system. Chapter 11 adds an optional sixth session on the purposes and the legal basis of the rules, for a service defined by software.
+This textbook is Course A of the CADL hands-on materials. It walks once through the whole toolchain on a robot-delivery system and adds, at the end of Chapters 4–9, the exercises of a five-session class on the same system. Chapter 11 adds an optional sixth session on the purposes and the legal basis of the rules, for a society whose rules are implemented in software.
 
 | Part | Chapters |
 | --- | --- |
