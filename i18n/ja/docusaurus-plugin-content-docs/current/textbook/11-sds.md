@@ -203,7 +203,7 @@ Findings
   info     interests.realtime_contact: norms that now serve it: acknowledge_geofence (Appendix M, M-14)
   info     contracts.RESPONDER_HOTLINE.norms.answer_call: the content is unchanged and the basis is replaced: veh38751_ab1777 (b)(1)(B) -> veh38751_sb1246 (b)(1)(B) (Appendix M, M-15)
   info     contracts.EMERGENCY_GEOFENCE.norms.relay_directive: the content is unchanged and the basis is replaced: veh38751_ab1777 (d)(2) -> veh38751_sb1246 (d)(2) (Appendix M, M-15)
-  info     sources.veh38751_sb1246: a source is added (Appendix M, M.11)
+  info     sources.veh38751_sb1246: a source is added (Appendix M, M.7)
 
 Result: the changes respect the declared amendability
 ```
