@@ -20,6 +20,14 @@ This appendix shows how to teach Chapters 4–9 as a five-session class (or a th
 
 Chapter 8 (Unity) is optional in a class: its only exercise, 8.1 (★★★), belongs to Session 4.
 
+An optional sixth session can follow Session 5:
+
+| Session | Chapter | Title | Theme | Deliverable |
+| --- | --- | --- | --- | --- |
+| 6 | [11](11-sds.md) | **Purposes and legal basis** | Why each rule is there, and which law or internal rule it rests on | `session6_report.md` + `av_v3.cadl`; (optional) `my_delivery_sds.cadl` |
+
+Session 6 needs only `cadl`, and it can be held after Session 2: its exercises use a bundled example and `my_delivery_v2.cadl`. Exercise 11.6 asks about the traces of Chapter 7, so hold the session after Session 4 if you set that exercise.
+
 Each session is **~90 minutes in class** plus **~3 hours of homework**. The final deliverable across all five sessions is a **3-page report** (initial model / simulation comparison / reflection).
 
 :::info[Repository availability]
@@ -76,5 +84,6 @@ By the end of Session 5, every student should have:
 | `my_delivery_v3.cadl` (improved) + 3-page final report | 5 | 9.2, 9.4 |
 | (Optional) `test_rewards.py` + reward execution code | 5 | 9.3 |
 | (Optional) `violation_trace_view.py` Streamlit page | 3 | 6.3 |
+| (Optional, Session 6) `session6_report.md`, `av_v3.cadl`, `my_delivery_sds.cadl`, `session6_cycle.md` | 6 | 11.1–11.6 |
 
 All five (or seven, with optionals) live in a single course-deliverables repository.

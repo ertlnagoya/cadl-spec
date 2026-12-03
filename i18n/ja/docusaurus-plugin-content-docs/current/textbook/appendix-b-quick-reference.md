@@ -136,7 +136,10 @@ sos:
 | `streamlit run app.py`（`cadl-explorer` で） | cadl-explorer を起動する | 6.3 |
 | `nats-server -p 4222` | NATS を起動する | 8.2 |
 | `go run .`（`arbitrator/C-SoS/main` で） | arbitrator を起動する | 8.2 |
-| `cadl --help` | すべてのコマンドを表示する。本書で使わない拡張のコマンドとして、規範拡張の `norms-eval` と `norms-check`（[付録 F](../spec/appendix-f-norms.md)）、エージェント統治拡張の `agents-run`、`audit-verify`、`mcp-gateway`、`a2a-gateway`（[付録 G](../spec/appendix-g-agents.md)）、確率モデル拡張の `model-check`（[付録 H](../spec/appendix-h-stochastic.md)）、戦略モデル拡張の `game-check`（[付録 I](../spec/appendix-i-games.md)）、根拠付け拡張の `norms-indices`（[付録 J](../spec/appendix-j-grounding.md)）、改正拡張の `amend-diff`（[付録 K](../spec/appendix-k-amendment.md)）、判断の記録の `decisions-verify`（[付録 L](../spec/appendix-l-decisions.md)）も表示される | 2.4、11.2 |
+| `cadl --help` | すべてのコマンドを表示する。本書で使わない拡張のコマンドとして、規範拡張の `norms-eval` と `norms-check`（[付録 F](../spec/appendix-f-norms.md)）、エージェント統治拡張の `agents-run`、`audit-verify`、`mcp-gateway`、`a2a-gateway`（[付録 G](../spec/appendix-g-agents.md)）、確率モデル拡張の `model-check`（[付録 H](../spec/appendix-h-stochastic.md)）、戦略モデル拡張の `game-check`（[付録 I](../spec/appendix-i-games.md)）、根拠付け拡張の `norms-indices`（[付録 J](../spec/appendix-j-grounding.md)）、判断の記録の `decisions-verify`（[付録 L](../spec/appendix-l-decisions.md)）も表示される。第 11 章のコマンドは下の行にある | 2.4、12.2 |
+| `cadl purpose-report <file>` | 法益ごとにベンチマークと奉仕する規範を、典拠ごとにそれに基づく規範を表示する（目的拡張、[付録 M](../spec/appendix-m-purpose.md)） | 11.3 |
+| `cadl purpose-impact <file> --source <id> [--provision <text>]` | 典拠、ないしは `<text>` で始まる条項が変わったときに影響しうる典拠、規範、契約、法益、ベンチマーク、メトリクス、パラメータを表示する | 11.3 |
+| `cadl amend-diff <old> <new>` | モデルの 2 つの版を比べる（改正拡張、[付録 K](../spec/appendix-k-amendment.md)）。目的拡張を宣言したファイルでは M-14〜M-16 の指摘を加える | 11.3 |
 
 ## B.6 ソースファイルの場所
 
