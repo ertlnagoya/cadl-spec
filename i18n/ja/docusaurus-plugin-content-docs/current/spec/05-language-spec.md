@@ -448,6 +448,7 @@ CADLの契約は，Benvenisteらの契約ベース設計理論およびSaoudら�
 - 動機拡張: [付録C](./appendix-c-motivation.md)。
 - どの値を誰が改正できるか，モデルのバージョンと，バージョンが効力を持つときに動いている契約インスタンスの扱い，時間とともに変わるメトリクスの目標，人間の判断の記録への参照: [付録K](./appendix-k-amendment.md)。
 - モデルとは別に置く，改正がどのように判断されたかの記録の形式: [付録L](./appendix-l-decisions.md)。
+- 規範が奉仕する法益，それをベンチマークとして測る指標，規範が基づく典拠の条項と各典拠の効力の期間: [付録M](./appendix-m-purpose.md)。
 - コード生成ターゲット: [付録D](./appendix-d-codegen.md)。
 - ファイルの検査: `cadl parse`，`cadl check`，`cadl verify`（インストール方法は[仕様書イントロダクション](./intro.md)に示す）。
 - 実行できる例: cadlリポジトリの[`examples/` ディレクトリ](https://github.com/ertlnagoya/cadl/tree/master/examples)。

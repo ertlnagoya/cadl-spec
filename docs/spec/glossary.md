@@ -310,6 +310,8 @@ from 0.3.38.
   advisor, and decider.
 - **Basis** — The earlier entries on which a decision rests: the
   objective in force, measurements, checks, votes, a recommendation.
+  It lists ids of entries of the record and is not the `basis:` of
+  Appendix M, which cites provisions of sources (see the next section).
 - **Follow-up** — A promise, made with a decision, to check or do
   something later; a later entry fulfils it. From decisions 0.2 it says
   what fulfils it (`fulfilled_by`): a promise to re-measure, for example,
@@ -320,6 +322,47 @@ from 0.3.38.
 - **Finding** — Something a verifier reports for review that is not an
   error, such as a decision that set aside the votes or did not follow
   the recommendation.
+
+## Purpose extension
+
+Terms of the purpose extension (interests and legal basis); see
+[Appendix M](./appendix-m-purpose.md). The reference implementation
+provides it from `cadl` 0.3.52 (`cadl purpose-report`,
+`cadl purpose-impact`).
+
+- **Source** — One version of a document that a rule rests on, declared
+  in `sources:` with its kind (statute, regulation, finding, guideline,
+  standard, permit, case, internal) and the period in which it is in
+  force (`in_force:`). A provision whose text or period in force is
+  changed by an amendment is declared as a new source.
+- **Legal interest / Stakeholder interest** — An entry of `interests:`, a
+  value that norms protect. `kind: legal` (the default) is a protected
+  legal interest. `kind: stakeholder` is the interest of a party, for
+  example an operational goal of a manufacturer; it is not a value the
+  law protects.
+- **Benchmark** — A metric that measures how well an interest is
+  protected, named in the `benchmarks:` of the interest. An interest that
+  is not measured, for example because it cannot be quantified, says why
+  in `unmeasured:`.
+- **Serves** — `serves:` of a contract or a norm names the interests it
+  is there to protect. A norm without its own `serves:` takes that of its
+  contract, and it also serves the interests of a power that activates
+  it.
+- **Basis (Appendix M)** — An entry of `basis:` of a contract, norm,
+  interest, metric, or amendable parameter: a source, a provision of it
+  (`provision:`), and the role it plays (`role:`). The role is `direct`
+  (the provision lays down the norm; the default), `delegated` (the norm
+  is laid down through a source made under a delegation),
+  `interpretation` (the author's reading or a provisional value), or
+  `finding` (a finding or a statement of purpose, which can ground an
+  interest but obliges no one). It differs from the basis of a decision
+  record (Appendix L).
+- **Impact list** — What `cadl purpose-impact` lists for a change of a
+  source at given provisions: the sources made under its delegation,
+  transitively; the norms whose basis matches, and their contracts; the
+  interests of these norms and their benchmarks; the metrics whose basis
+  matches; and the amendable parameters that name these norms or whose
+  basis matches.
 
 ## Verification
 

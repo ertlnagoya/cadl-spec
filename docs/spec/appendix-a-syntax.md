@@ -831,7 +831,10 @@ deviates from this appendix as follows (checked against `cadl` 0.3.38).
   ([Appendix K, K.9](./appendix-k-amendment.md#k9-reference-implementation-status))
   is implemented from `cadl` 0.3.32 (`cadl amend-diff`); up to 0.3.31
   its name got the informational diagnostic for an unknown extension
-  and its keys were ignored.
+  and its keys were ignored. The extension `purpose` 0.1
+  ([Appendix M, M.12](./appendix-m-purpose.md#m12-reference-implementation-status))
+  is implemented from `cadl` 0.3.52 (`cadl purpose-report`,
+  `cadl purpose-impact`).
 
 Releases of `cadl` before 0.3.7 differed in several of these points; the history
 is in the
