@@ -6,9 +6,9 @@ This repository holds the specification and teaching materials for CADL (Contrac
 
 | Section | English | 日本語 |
 | --- | --- | --- |
-| Specification (chapters 1–10, appendices A–L, glossary) | [docs/spec/intro](https://www.ertl.jp/cadl-spec/docs/spec/intro/) | [ja](https://www.ertl.jp/cadl-spec/ja/docs/spec/intro/) |
+| Specification (chapters 1–10, appendices A–M, glossary) | [docs/spec/intro](https://www.ertl.jp/cadl-spec/docs/spec/intro/) | [ja](https://www.ertl.jp/cadl-spec/ja/docs/spec/intro/) |
 | Quick Start (two paths: CADL Explorer in the browser, or the `cadl` CLI) | [docs/quickstart](https://www.ertl.jp/cadl-spec/docs/quickstart/) | [ja](https://www.ertl.jp/cadl-spec/ja/docs/quickstart/) |
-| Textbook (Course A with the exercises of a 5-session class; self-contained) | [docs/textbook](https://www.ertl.jp/cadl-spec/docs/textbook/) | [ja](https://www.ertl.jp/cadl-spec/ja/docs/textbook/) |
+| Textbook (Course A with the exercises of a 5-session class and an optional sixth session in Chapter 11; self-contained) | [docs/textbook](https://www.ertl.jp/cadl-spec/docs/textbook/) | [ja](https://www.ertl.jp/cadl-spec/ja/docs/textbook/) |
 | Hands-on course | [docs/handson](https://www.ertl.jp/cadl-spec/docs/handson/) | [ja](https://www.ertl.jp/cadl-spec/ja/docs/handson/) |
 
 Sources: the specification is under [`docs/spec/`](docs/spec/) (English) and [`i18n/ja/docusaurus-plugin-content-docs/current/spec/`](i18n/ja/docusaurus-plugin-content-docs/current/spec/) (Japanese); the landing page is [`src/pages/index.tsx`](src/pages/index.tsx) with its Japanese copy under `i18n/ja/docusaurus-plugin-content-pages/`. A change to an English page needs the same change in the Japanese one.
@@ -17,13 +17,13 @@ The tool the specification describes is [`cadl`](https://github.com/ertlnagoya/c
 
 ## Hands-on
 
-A self-paced workshop of about 95 minutes and a 5-session exercise course. Both use the CADL / SoS-DSL toolchain on a robot-delivery System of Systems: modelling, contracts (lifecycle and monitors), visualisation, code generation and simulation.
+A self-paced workshop of about 95 minutes and a 5-session exercise course with an optional sixth session. Both use the CADL / SoS-DSL toolchain on a robot-delivery System of Systems: modelling, contracts (lifecycle and monitors), visualisation, code generation and simulation.
 
 | Material | English | 日本語 |
 | --- | --- | --- |
 | Hands-on index | [docs/handson](https://www.ertl.jp/cadl-spec/docs/handson/) | [ja/docs/handson](https://www.ertl.jp/cadl-spec/ja/docs/handson/) |
 | Why SoS-DSL? (background for learners) | [academic-background](https://www.ertl.jp/cadl-spec/docs/handson/academic-background) | [ja](https://www.ertl.jp/cadl-spec/ja/docs/handson/academic-background) |
-| Textbook — Course A: Robot Delivery (with the exercises of a 5-session class) | [textbook](https://www.ertl.jp/cadl-spec/docs/textbook/) | [ja](https://www.ertl.jp/cadl-spec/ja/docs/textbook/) |
+| Textbook — Course A: Robot Delivery (with the exercises of a 5-session class and an optional sixth session) | [textbook](https://www.ertl.jp/cadl-spec/docs/textbook/) | [ja](https://www.ertl.jp/cadl-spec/ja/docs/textbook/) |
 | Course B — Urban Mobility (CADL × SUMO) | [mobility-sos-tutorial](https://www.ertl.jp/cadl-spec/docs/handson/mobility-sos-tutorial) | [ja](https://www.ertl.jp/cadl-spec/ja/docs/handson/mobility-sos-tutorial) |
 | Course D — Robot Town (rules a community amends itself) | [robot-town-tutorial](https://www.ertl.jp/cadl-spec/docs/handson/robot-town-tutorial) | [ja](https://www.ertl.jp/cadl-spec/ja/docs/handson/robot-town-tutorial) |
 | Course C — Your own SoS | [own-sos](https://www.ertl.jp/cadl-spec/docs/handson/own-sos/) | [ja](https://www.ertl.jp/cadl-spec/ja/docs/handson/own-sos/) |

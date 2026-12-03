@@ -677,7 +677,9 @@ AND    OR    NOT    true    false    for all    exists    in
   誤りを報告する。また，付録Jのキーを，診断なしに無視する。拡張 `amendment` 0.1
   （[付録KのK.9節](./appendix-k-amendment.md#k9-reference-implementation-status)）は，`cadl` 0.3.32から
   実装している（`cadl amend-diff`）。0.3.31までは，この名前には未知の拡張に対する情報レベルの診断が出て
-  おり，そのキーは無視されていた。
+  おり，そのキーは無視されていた。拡張 `purpose` 0.1
+  （[付録MのM.12節](./appendix-m-purpose.md#m12-reference-implementation-status)）は，`cadl` 0.3.52から
+  実装している（`cadl purpose-report`，`cadl purpose-impact`）。
 
 `cadl` の0.3.7より前のリリースは，これらの点のいくつかで異なっていた。その経緯は，cadlリポジトリの
 [CHANGELOG](https://github.com/ertlnagoya/cadl/blob/master/CHANGELOG.md)にある。
