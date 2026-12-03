@@ -100,7 +100,7 @@ The terms used in this textbook, grouped by topic. The right-hand column gives t
 
 | Term | Meaning | Sections |
 | --- | --- | --- |
-| **SDS** (software-defined society) | A society in which the rules of institutions and public services are implemented and operated in software and keep adapting to changes of the law, the operation and the environment [10] | 11.2 |
+| **SDS** (software-defined society) | A society that presupposes that the rules of institutions and public services are implemented and operated in software, and keeps adapting to changes of the law, the operation and the environment [10] | 11.2 |
 | **LE4SDS** (Legal Engineering for Software-Defined Society) | A methodology for the rules of an SDS, built around the cycle purpose → benchmark → implementation → evidence → evaluation → update [10] | 11.2 |
 | **Norm** (Appendix F) | A rule of the norms extension: an obligation, permission, prohibition or power of one bearer, written under `norms:` of a contract | 11.2 |
 | **Power** | A norm whose exercise changes the norms in force; `effects.activate` names the obligations it creates | 11.2 |

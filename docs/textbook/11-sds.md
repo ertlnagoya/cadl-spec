@@ -36,14 +36,15 @@ class ([Appendix C](appendix-c-teaching.md)).
 ### A software-defined society and the rules it follows
 
 A joint report of IPA and KILAP on the rules (laws and standards) of the AI era and software
-engineering [10] calls a **software-defined society (SDS)** one in which the rules of social
-institutions and public services are implemented and operated in software, and keep adapting as the
-law, the operation and the environment change. Services such as dispatching deliveries, or directing
+engineering [10] calls a **software-defined society (SDS)** one that presupposes that the rules of social
+institutions and public services are implemented and operated in software, and that keeps adapting
+as the law, the operation and the environment change. Services such as dispatching deliveries, or directing
 driverless vehicles away from an emergency scene, are its parts: what they do is decided by software
 that is updated continuously. The rules they must follow change too, but much more slowly: the
 report observes that software is improved every week or every day, while making or amending a law
-usually takes years. To close this gap it proposes **LE4SDS** (Legal Engineering for Software-Defined
-Society), built around a cycle that it calls isomorphic to DevOps:
+usually takes years. As a method for dealing with this difference in speed, it proposes **LE4SDS**
+(Legal Engineering for Software-Defined Society), built on the following cycle, which it describes as
+isomorphic to DevOps:
 
 ```mermaid
 flowchart LR
@@ -61,9 +62,14 @@ Two ideas of the report matter for this chapter.
   emergency scene, the reach of a human in real time. The report puts the interest and a benchmark
   that measures it first, and the technical means second. A rule whose interest is not written down
   cannot be evaluated, and a rule that protects nothing goes unnoticed.
-- **Traceability to the source.** Every rule implemented in software should point to the provision,
-  the version of the provision and the reading it rests on. When the law changes, the rules that
-  rest on the changed provision can then be found.
+- **Traceability between rules and their sources.** The report lists traceability design among the
+  software engineering techniques that can be applied to law, and its Appendix B lists following the
+  references between provisions to show where a change to one provision reaches, and keeping
+  versions so that a provision can be restored as it stood at a past time. CADL takes this up from
+  the side of the rules: if every rule implemented in software points to the provision and the
+  version of the provision it rests on, the rules that rest on a changed provision can be found
+  when the law changes. Keeping with the rule how the provision was read (`role: interpretation`,
+  see "The four keys of the purpose extension" below) is not in the report; CADL adds it.
 
 ### Where CADL fits in the cycle
 
