@@ -1367,7 +1367,7 @@ The reference implementation (`cadl` 0.3) implements norms 0.1 from
   a contract that uses one of them in a norm, a counts-as rule, or an
   `assume:` item gets no monitor, with a warning that names the
   construct, and such a `guarantee:` item is left out with a warning.
-  The Solidity monitor also refuses conditional expressions, `*`, `/`, literals with more than
+  The Solidity monitor also refuses `*`, `/`, literals with more than
   six decimals, a temporal operator inside another one, and a monitor
   whose creation code would exceed the limit of EIP-3860, and it refuses
   an observation that would make a bare name read inside a temporal
@@ -2209,13 +2209,15 @@ a set, `A[j+1].q` for a quantifier variable `j`) with a literal or with
 `NOT`, the quantifiers `exists` and `for all`, the aggregates `count`,
 `min`, and `max` of comprehensions over a set or a range, comparisons
 of two quantities, arithmetic, `sum`, and `avg` (linear ones for every
-value, others over a given or assumed domain), and wildcard and range
+value, others over a given or assumed domain), conditional expressions
+(their condition and both branches are read like the parts of a
+predicate), and wildcard and range
 references in predicates, which
 F.5 reads as quantifiers or comprehensions; a content that is one bounded
 temporal operator over such predicates; deadlines; `until:`; counts-as
 rules with `if:`; powers and their effects; reparations; and `assume:`
 items of these forms (for the verdict `excused`). It does not translate
-`request` fields, `now`, `state`, conditional expressions, and a temporal operator combined with other
+`request` fields, `now`, `state`, and a temporal operator combined with other
 operators or nested in another; amendments are translated as described
 above. A norm with such a part is reported as **not translated**, with
 the reason, and so is a norm whose behaviour depends on one: the
