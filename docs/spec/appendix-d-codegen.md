@@ -1071,9 +1071,9 @@ traces of its test suite, random traces, and a long trace. The Rego
 runs in `opa eval`, the Solidity on an EVM.
 
 **Shared model.** From `cadl` 0.3.55, `cadl codegen -t solidity
---shared-model` generates the monitor of a contract without regimes and
-versions so that many contract instances share one model (F.5,
-"Contract instances"). The file of the monitor then holds:
+--shared-model` generates the monitor of a contract without versions,
+with or without regimes, so that many contract instances share one model
+(F.5, "Contract instances"). The file of the monitor then holds:
 
 - the libraries of the monitor, as without the option;
 - the data contracts `<Monitor>Data0`, `<Monitor>Data1`, ...: the model,
@@ -1087,11 +1087,14 @@ versions so that many contract instances share one model (F.5,
   reads the model with EXTCODECOPY. Its constructor locks it;
   `initialize(reporter, model)`, which takes the reporter and the
   addresses of the data contracts in order, replaces the constructor of
-  the monitor and can be called once;
+  the monitor and can be called once (`initialize(reporter,
+  orchestrator, model)` for a contract that some regime does not have in
+  force: the orchestrator calls `setRegime`, and the regimes are part of
+  the model);
 - `CadlNormsMonitorFactory`, created with the implementation and the
-  data contracts: `create(reporter)` creates a clone of the
-  implementation (EIP-1167), initializes it and emits
-  `MonitorCreated(monitor, reporter)`.
+  data contracts: `create(reporter)` (`create(reporter, orchestrator)`
+  with regimes) creates a clone of the implementation (EIP-1167),
+  initializes it and emits `MonitorCreated(monitor, reporter)`.
 
 A host deploys the libraries, the data contracts, the implementation
 and the factory once per contract, and calls `create` once per contract
@@ -1101,7 +1104,7 @@ and keeps only the state of its instance; the operators of a content
 with two or more temporal operators, or of a General content, are
 copied from the model into the clone the first time the norm is noted.
 The reference implementation compares the clone with `cadl norms-eval`
-on the traces of the tests of the monitor, and with every
+on the traces of the tests of the monitor, with and without regimes, and with every
 reference-closed group of norms of the richest test contract as a
 monitor of its own. For the disclosure contract of the IW3IP study (11
 norms, a model of 104 kB in five data contracts), the deployment once
