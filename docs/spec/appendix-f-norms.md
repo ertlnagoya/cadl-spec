@@ -1404,14 +1404,22 @@ The reference implementation (`cadl` 0.3) implements norms 0.1 from
   compares both with `cadl norms-eval` after every observation, the
   Solidity monitor on an EVM.
 - From `cadl` 0.3.55, `cadl codegen -t solidity --shared-model`
-  generates the monitor of a contract without regimes and versions in
-  the shared form of the paragraph above (D.5, "Shared model"): the
-  model is written once, in data contracts, and every contract instance
-  is a clone of one implementation of the monitor, created by a factory,
-  with the operations, events and verdicts of the monitor of one
-  instance. Without the option, and for a contract with regimes or
+  generates the monitor of a contract without versions, with or without
+  regimes, in the shared form of the paragraph above (D.5, "Shared
+  model"): the model is written once, in data contracts, and every
+  contract instance is a clone of one implementation of the monitor,
+  created by a factory, with the operations, events and verdicts of the
+  monitor of one instance. Without the option, and for a contract with
   versions, each contract instance has its own monitor, which writes the
   model to its storage when it is created.
+- From `cadl` 0.3.55 the Solidity monitor of a contract above a limit of
+  the EVM (EIP-170, EIP-3860, or the gas of one transaction of EIP-7825)
+  may be split into monitors of parts of its norms, each of which decides
+  its norms as the monitor of the whole contract does when it gets the
+  same observations; and every call that changes a Solidity monitor
+  appends to a chain of commitments to the call and the state after it
+  (D.5, "Limits, parts and commitments"). Neither changes the operations
+  or the verdicts of F.5.
 - The Unity C# target does not monitor norms.
 - From `cadl` 0.3.26, numbers and times are exact as F.5 states.
   Up to `cadl` 0.3.25, `cadl norms-eval`, the Python monitor, and

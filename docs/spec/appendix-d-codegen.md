@@ -1070,6 +1070,50 @@ unauthorised acts, and the next deadline, on the example traces, the
 traces of its test suite, random traces, and a long trace. The Rego
 runs in `opa eval`, the Solidity on an EVM.
 
+**Limits, parts and commitments.** From `cadl` 0.3.55 `cadl codegen -t
+solidity` also estimates from above the gas of the creation of a
+monitor, which writes the model of the contract to storage, and refuses
+a monitor above the gas of one transaction of EIP-7825
+(2<sup>24</sup>, from the Osaka fork) as it refuses one above EIP-170
+and EIP-3860; `--creation-gas-limit GAS` sets another limit (0 none, for
+a network without EIP-7825). It prints the three estimates and their
+headroom; they hold for solc 0.8.24 to 0.8.37 with 1 to 200 optimizer
+runs. A contract whose monitor is above a limit is split
+(`--split-norms auto`, the default) into monitors of parts of its norms,
+`<Contract>Part<k>NormsMonitor`: the norms are put into groups closed
+under their references (a power and the norms its `effects:` name, a
+norm and its reparation or the norm an amendment transforms it into,
+the powers over one act, the norms that read the institutional event of
+one counts-as rule; over every version with `--version`), and the
+groups are put together, in their order, in as few parts as fit. A part
+has the counts-as rules whose events its norms read (the first part also
+those that no norm reads), every `assume:` item and the lifecycle; the
+`guarantee:` items are in the first part. When a host gives every part
+the same observations, including the lifecycle state, each part decides
+its norms as the monitor of the whole contract does; the reference
+implementation compares the two on random traces. `--split-norms groups`
+gives every group a monitor of its own, and `--split-norms off` refuses
+the contract; a group that alone is above a limit is refused. From
+0.3.55 `settle` and `onViolation` are in the library `CadlNormsActs`,
+which keeps the runtime code of the monitor with versions and regimes
+at most 22.6 kB.
+
+Every call of the reporter (`begin`, `addQuantities`, `observe`,
+`finish`) and of the orchestrator (`setRegime`, `setVersion`) appends to
+a chain of commitments: `commitment()` is
+c<sub>k</sub> = keccak256(abi.encode(c<sub>k−1</sub>,
+keccak256(calldata), s<sub>k</sub>)), with c<sub>0</sub> = 0,
+`commitments()` is k, and the event `Commitment(seq, input, state,
+commitment)` gives the parts. The state hash s<sub>k</sub> covers the
+counters of the instance, the time of the last observation, the
+lifecycle state, the failed assumption and the record of every norm and
+item after the call. A party that replays the calls on another copy of
+the monitor, on or off chain, gets the same chain, so the first call
+whose state differs from a claimed chain can be found. Re-running only
+that call on chain would need the full state before it (the values kept
+and the windows of the temporal operators), which the chain does not
+hold.
+
 **Shared model.** From `cadl` 0.3.55, `cadl codegen -t solidity
 --shared-model` generates the monitor of a contract without versions,
 with or without regimes, so that many contract instances share one model
