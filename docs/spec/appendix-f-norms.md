@@ -1347,8 +1347,8 @@ The reference implementation (`cadl` 0.3) implements norms 0.1 from
   `cadl norms-eval` does, and read the points of F.4 and F.5 for a
   processor that receives observations one at a time as the Python
   monitor does. They do not evaluate quantifiers, aggregates, wildcard
-  or range references in predicates, index expressions, amendments, or
-  the deadline of a permission: a contract that uses one of them in a norm, a counts-as rule, or an
+  or range references in predicates, index expressions, or amendments:
+  a contract that uses one of them in a norm, a counts-as rule, or an
   `assume:` item gets no monitor, with a warning that names the
   construct, and such a `guarantee:` item is left out with a warning.
   The Solidity monitor also refuses `*`, `/`, literals with more than
@@ -2196,9 +2196,8 @@ of two quantities, arithmetic, `sum`, and `avg` (linear ones for every
 value, others over a given or assumed domain), and wildcard and range
 references in predicates, which
 F.5 reads as quantifiers or comprehensions; a content that is one bounded
-temporal operator over such predicates; deadlines (that of a
-permission changes nothing it checks, since a permission is checked only
-for whether it can be activated); `until:`; counts-as
+temporal operator over such predicates; deadlines, also that of a
+permission, which discharges it; `until:`; counts-as
 rules with `if:`; powers and their effects; reparations; and `assume:`
 items of these forms (for the verdict `excused`). It does not translate
 `request` fields, `now`, `state`, and a temporal operator combined with other
