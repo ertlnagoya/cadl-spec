@@ -299,6 +299,18 @@ as in step 6 of that observation. An observation that arrives after the
 contract instance has ended is not part of the instance and has no
 effect on it.
 
+A processor MAY serve many contract instances of one contract from one
+*model* of the contract: what the CADL file says of it (its norms,
+counts-as rules, `assume:` and `guarantee:` items, actors, lifecycle and
+temporal operators), which is read-only and the same for every instance
+of the contract (of one version, F.6). Each contract instance then keeps
+its own state (the states of its norms and items, the values observed,
+the windows of the temporal operators, the lifecycle state), which no
+other instance reads or changes, and each instance has the verdicts that
+a processor serving that instance alone would give on the same
+observations. How a host names the instance an observation belongs to
+(an address, an identifier) is not part of F.5.
+
 An observation need not change anything. An observation that carries
 only a time stamp is an observation like any other: predicates are
 evaluated and deadlines are checked at it. A passed deadline and the end
@@ -1391,6 +1403,15 @@ The reference implementation (`cadl` 0.3) implements norms 0.1 from
   numeric `deadline:` is exact. The reference implementation
   compares both with `cadl norms-eval` after every observation, the
   Solidity monitor on an EVM.
+- From `cadl` 0.3.55, `cadl codegen -t solidity --shared-model`
+  generates the monitor of a contract without regimes and versions in
+  the shared form of the paragraph above (D.5, "Shared model"): the
+  model is written once, in data contracts, and every contract instance
+  is a clone of one implementation of the monitor, created by a factory,
+  with the operations, events and verdicts of the monitor of one
+  instance. Without the option, and for a contract with regimes or
+  versions, each contract instance has its own monitor, which writes the
+  model to its storage when it is created.
 - The Unity C# target does not monitor norms.
 - From `cadl` 0.3.26, numbers and times are exact as F.5 states.
   Up to `cadl` 0.3.25, `cadl norms-eval`, the Python monitor, and

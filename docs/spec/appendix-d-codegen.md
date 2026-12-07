@@ -1070,6 +1070,50 @@ unauthorised acts, and the next deadline, on the example traces, the
 traces of its test suite, random traces, and a long trace. The Rego
 runs in `opa eval`, the Solidity on an EVM.
 
+**Shared model.** From `cadl` 0.3.55, `cadl codegen -t solidity
+--shared-model` generates the monitor of a contract without regimes and
+versions so that many contract instances share one model (F.5,
+"Contract instances"). The file of the monitor then holds:
+
+- the libraries of the monitor, as without the option;
+- the data contracts `<Monitor>Data0`, `<Monitor>Data1`, ...: the model,
+  encoded as ABI records (`abi.encode` of the structs of the monitor,
+  grouped by kind, with tables of offsets), cut into chunks of at most
+  24 000 bytes, one data contract each, as many as the model needs. The
+  runtime code of a data contract is a STOP byte followed by its chunk,
+  so each is below the 24 576 bytes of EIP-170 and its creation code
+  below the 49 152 bytes of EIP-3860 whatever the size of the model;
+- `<Monitor>`, the implementation: the interpreter of the monitor, which
+  reads the model with EXTCODECOPY. Its constructor locks it;
+  `initialize(reporter, model)`, which takes the reporter and the
+  addresses of the data contracts in order, replaces the constructor of
+  the monitor and can be called once;
+- `CadlNormsMonitorFactory`, created with the implementation and the
+  data contracts: `create(reporter)` creates a clone of the
+  implementation (EIP-1167), initializes it and emits
+  `MonitorCreated(monitor, reporter)`.
+
+A host deploys the libraries, the data contracts, the implementation
+and the factory once per contract, and calls `create` once per contract
+instance. The clone has the operations, events and queries of the
+monitor (`begin`, `observe`, `addQuantities`, `finish`, the commitments)
+and keeps only the state of its instance; the operators of a content
+with two or more temporal operators, or of a General content, are
+copied from the model into the clone the first time the norm is noted.
+The reference implementation compares the clone with `cadl norms-eval`
+on the traces of the tests of the monitor, and with every
+reference-closed group of norms of the richest test contract as a
+monitor of its own. For the disclosure contract of the IW3IP study (11
+norms, a model of 104 kB in five data contracts), the deployment once
+per contract costs about 40 million gas, in transactions of at most 5
+million (EIP-7825 allows 2<sup>24</sup>), and a request costs 0.34
+million gas to create its clone, 0.35 million to begin and 7.1 million
+for its three observations, against 21.7 million to create and 9.0
+million to observe for the two monitors of the same contract split into
+parts without the option (Prague and Osaka, solc 0.8.28 with one
+optimizer run). On the robot delivery example the observations cost
+about 5 % more than with the model in storage.
+
 ## D.6 Cross-reference
 
 - [Appendix A §A.9](./appendix-a-syntax.md#a9-codegen-block) — EBNF.
