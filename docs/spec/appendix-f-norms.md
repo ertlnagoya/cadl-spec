@@ -1803,7 +1803,11 @@ At each observation the environment chooses three things.
    messages (sender, receiver, name, arguments) that the message events
    of the translated triggers, `until:`s, contents of obligations,
    prohibitions and powers, and `when:`s of counts-as rules denote in
-   the instance. A message that no such term matches does not change
+   the instance. For named arguments, the message events are the
+   messages whose arguments are any non-empty choice of the names these
+   terms give, each with one of the values they give it; a term matches
+   those that have its names with equal values (F.3). A message that no
+   such term matches does not change
    the state of a translated norm and is left out. The environment
    chooses a subset of the message events; each occurs at most once in
    an observation, in a fixed order (the order of the model).
