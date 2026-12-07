@@ -1107,14 +1107,17 @@ monitor of its own. For the disclosure contract of the IW3IP study (11
 norms, a model of 104 kB in five data contracts), the deployment once
 per contract costs about 43 million gas, every transaction below the
 2<sup>24</sup> of EIP-7825, and a request costs 0.34
-million gas to create its clone, 0.35 million to begin and 4.9 million
-for its three observations (5.6 million in all), against 21.7 million to create and 9.0
+million gas to create its clone, 0.21 million to begin and 2.8 million
+for its three observations (3.4 million in all), against 21.7 million to create and 9.0
 million to observe for the two monitors of the same contract split into
 parts without the option (Prague and Osaka, solc 0.8.28 with one
 optimizer run). The implementation compiles the contents that only
 read values, and the event and message terms, into functions of
-libraries; temporal operators stay interpreted. Most of the gas left in
-an observation goes to writing the state of the instance.
+libraries; temporal operators stay interpreted. It keeps the state of
+an instance in few storage words: a value of a quantity in one word, the
+states of 16 norms in one, and the times of a norm only once they are
+not zero; the state hash of the commitments is the same. An instance
+has at most 2<sup>32</sup> observations.
 
 ## D.6 Cross-reference
 
