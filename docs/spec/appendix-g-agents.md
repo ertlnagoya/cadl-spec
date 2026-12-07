@@ -79,8 +79,8 @@ verify plans or the interaction of several agents (RD-8.5), since every
 decision concerns one message; it maps no article of any regulation to
 CADL; and it does not cover authentication: the sender and the receiver
 of a message are taken as given. At the boundary it considers only
-norms whose content is a message, and only the sender, the receiver,
-and the name of a message, not its arguments.
+norms whose content is a message, and the sender, the receiver, the
+name, and the arguments of a message (G.4).
 
 ## G.2 Concepts
 
@@ -175,14 +175,12 @@ The result that a tool server returns is not a separate message in
 version 0.1.
 
 At the boundary, a `message_event` `S -> R : e` is **matched** against
-a message on three components: the sender, the receiver, and the
-message name (the identifier of `e`, or the name of the call).
-**Arguments written in `e` are not considered** in version 0.1:
-`delete_file` and `delete_file(path)` match the same messages. Each
-component is true, false, or **unknown**, and the match is their Kleene
-conjunction: false when any component is false, otherwise unknown when
-any is unknown, otherwise true. An actor reference matches a concrete
-actor as follows:
+a message on four components: the sender, the receiver, the message
+name (the identifier of `e`, or the name of the call), and the
+arguments. Each component is true, false, or **unknown**, and the
+match is their Kleene conjunction: false when any component is false,
+otherwise unknown when any is unknown, otherwise true. An actor
+reference matches a concrete actor as follows:
 
 | Reference | Matches |
 | --- | --- |
@@ -193,13 +191,41 @@ actor as follows:
 
 The table is that of [F.3](./appendix-f-norms.md), which the norms
 engine uses for the events of a trace, with two differences. First,
-F.3 compares the arguments written in a message event with those of the
-message, and the boundary does not consider arguments. Second, where
-the contract instance binds no value to `i`, F.3 lets `A[i]` match
-every member of the set, and at the boundary the match is unknown and
-is resolved fail-closed (G.5). The second difference also holds for the
-events of an enforced contract that the norms engine evaluates, and for
-the performer of a power (G.5, "Unknown occurrences").
+F.3 evaluates every argument written in a message event, with the
+values of the trace, and the boundary compares only literals and bare
+names, the latter with the bindings of the contract instance. Second,
+where the contract instance binds no value to `i`, F.3 lets `A[i]`
+match every member of the set, and at the boundary the match is unknown
+and is resolved fail-closed (G.5). The second difference also holds
+for the events of an enforced contract that the norms engine
+evaluates, and for the performer of a power (G.5, "Unknown
+occurrences").
+
+**Arguments.** The arguments of a message are a list (positional
+arguments) or an object (named arguments, such as the `arguments` of an
+MCP `tools/call`). The arguments written in `e` are compared as in F.3,
+with the values that the boundary has:
+
+- A literal (a number, a text, `true`, `false`) has its value.
+- A bare name has the value to which the contract instance binds it,
+  and is **unknown** when the instance binds no value to it. The
+  boundary has no values of quantities, so a bare name is always read
+  as a binding here.
+- Any other argument (`A[i].x`, `x + 1`) is **not compared**: it
+  matches every value, and G-14 warns.
+
+The component is true when `e` has no argument that is compared. For
+positional arguments it is false unless the message has a list of the
+same length; for named arguments it is false unless the message has an
+object, and the message may have names that `e` does not write. It is
+then false when an argument has a value that differs from the
+argument of the message (or a name of `e` is missing), otherwise
+unknown when an argument is unknown, otherwise true. When the policy
+input gives no arguments (G.10), the component is unknown for a
+`message_event` that compares an argument. `read_file(path = "/tmp")`
+thus matches a call with the arguments `{"path": "/tmp", "mode": "r"}`,
+and `ingest(dataset = d)` a call whose `dataset` is the value of `d` in
+the contract instance.
 
 `A[k]` is a **member** of the set `A` when `A` is declared with a range
 and `k` lies within its integer bounds (a set declared as `A[1..3]`
@@ -904,9 +930,12 @@ An agents-aware processor MUST, in addition to the checks of
   G-3 applies.)
 - **G-14.** A processor SHOULD warn, in an enforced contract, about a
   permission or prohibition (a) whose content is not a `message_event`,
-  because it has no effect at the boundary, or (b) whose
-  `message_event` content has arguments, because they are not
-  considered.
+  because it has no effect at the boundary, (b) whose
+  `message_event` content has an argument that is neither a literal nor
+  a bare name, because it is not compared (G.4), or (c) whose
+  `message_event` content has a bare name as an argument that is not
+  the index variable of a party, because a contract instance that does
+  not bind it matches unknown.
 - **G-15.** A processor SHOULD warn about (a) a tool of a party of an
   enforced contract with `default: allow` that no permission or
   prohibition of the contract covers, and (b) a tool server that is a
@@ -1020,8 +1049,10 @@ the policies and the layout of the files belong to the targets.
 Input:
 
 - `message` (required): `from` and `to` are concrete actors written as
-  in the file (`PLANNER`, `ROBOT[2]`); `name` is the message name.
-  Arguments are not part of the input.
+  in the file (`PLANNER`, `ROBOT[2]`); `name` is the message name;
+  `args` (optional) is a list of the positional arguments or an object
+  of the named arguments (G.4). Without `args`, a norm whose content
+  compares an argument matches unknown.
 - `now` (optional): the time of the decision; it does not influence the
   decision.
 - `instances` (optional): **every** running instance of every enforced
@@ -1134,7 +1165,11 @@ returned as a denial and resolved by the runtime from the emitted
 table. Because an erroring `forbid` policy would be skipped and so
 would not deny, a generated policy must not raise an error on any
 input of the schema above: it tests the presence of every optional
-attribute before reading it. Messages that G.5 allows without a
+attribute before reading it. The arguments of a message are carried
+in the context: `context.args` is a record with the named arguments
+under their names and the positional ones under `"0"`, `"1"`, ...,
+whose number is `context.args_count`; Cedar has no decimal numbers, so
+a decimal literal in an argument is taken as unknown. Messages that G.5 allows without a
 permission (ungoverned messages, a contract whose default is `allow`)
 need explicit `permit` policies, and with more than one enforced
 contract, deny-overrides across contracts needs an additional `forbid`
@@ -1196,8 +1231,8 @@ the server of actor *S* is the message `A -> S : n` at the time of its
 arrival. MCP has no authenticated field that names the sender: the
 `clientInfo` of `_meta` is declared by the client itself. Over stdio,
 one gateway process serves one client, and which actor that client is
-belongs to the configuration of the gateway. The arguments of the call
-are not part of the message (G.4).
+belongs to the configuration of the gateway. The `arguments` of the
+call are the named arguments of the message (G.4).
 
 - `allow`: the request is forwarded, and the response of the server
   comes back.
@@ -1241,9 +1276,9 @@ agents, such as grants (G.7), do not pass through an MCP gateway; they
 reach it through a channel of the deployment, which has to
 authenticate who speaks: an approval is authenticated with a key of
 the approver and bound to the run, to the hold, to the held message,
-and to its arguments, and is used once. The decision does not depend on
-the arguments (G.4), but the approver has to see them to know what is
-approved. Keys separate approvers only when each approver's key is out
+and to its arguments, and is used once. The decision compares the
+arguments only as G.4 says, and the approver has to see them to know
+what is approved. Keys separate approvers only when each approver's key is out
 of reach of everyone else: approvers, or an agent, that share the
 account of the gateway can read every key it holds, so each approver
 needs an account of their own, or a channel that authenticates the
