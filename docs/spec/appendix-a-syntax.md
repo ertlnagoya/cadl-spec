@@ -533,7 +533,9 @@ codegen_def = [ "target:"   , hyphen_name ] ,
 A `predicate` is written inside one YAML string scalar.
 
 ```ebnf
-predicate        = or_expr ;
+predicate        = or_expr
+                 | conditional ;
+conditional      = "if" , predicate , "then" , predicate , "else" , predicate ;
 or_expr          = and_expr , { "OR" , and_expr } ;
 and_expr         = not_expr , { "AND" , not_expr } ;
 not_expr         = "NOT" , not_expr
@@ -569,6 +571,16 @@ left. A comparison is not associative (`a < b < c` is not a predicate).
 A quantifier extends as far to the right as possible. White space
 between tokens is ignored.
 
+A `conditional` `if C then A else B` has the value of `A` when `C`
+holds and the value of `B` when it does not. It binds more loosely than
+every operator, and its `else` branch, like a quantifier, extends as far
+to the right as possible, so as an operand it is written in
+parentheses: `40 * (if signed then 1 else 0) + score`. `A` and `B` MUST
+be of the same type, both truth values or both numbers or both texts;
+a processor MUST report branches that are literals of different types
+as an error. The norms extension defines its value on observations
+([Appendix F, F.5](./appendix-f-norms.md), "Conditional expressions").
+
 A `comprehension` is the argument of an aggregate function and
 evaluates its `predicate` once for each value of the bound identifier,
 for example `sum(ROBOT[i].goal_count for i in 1..N)` or
@@ -602,6 +614,7 @@ identifiers.
 
 ```
 AND    OR    NOT    true    false    for all    exists    in
+if     then   else
 ```
 
 `for` on its own (it introduces a comprehension) and `all` are not

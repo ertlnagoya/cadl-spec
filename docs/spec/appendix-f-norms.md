@@ -590,6 +590,25 @@ agrees with the quantified forms that earlier versions of this
 appendix gave as their meaning, and with the use of `count(A[*]...)` in
 the examples.
 
+### Conditional expressions
+
+A conditional `if C then A else B` (Appendix A, A.10) has, at an
+observation, the value of `A` when `C` is true there and the value of
+`B` when `C` is false; only that branch is evaluated, so a branch that
+has no value does not matter when the other one is taken. When `C` has
+no value, or is undecided, neither has the conditional. `C` is a truth
+value as for `NOT` (a number is true when it is not 0). A conditional
+MUST NOT contain a temporal operator (N-16): its value is the value at
+one observation. A wildcard or range reference in `C` is rewritten
+within `C`, as `C` is a predicate on its own; one in `A` or `B` is
+rewritten at the smallest comparison that contains the conditional, as
+in any other operand.
+
+| Predicate | Stands for |
+| --- | --- |
+| `GOV.tier == (if ROBOT[*].ok then 1 else 0)` | `GOV.tier == (if (for all j in ROBOT[*]: ROBOT[j].ok) then 1 else 0)` |
+| `sum((if ROBOT[*].ok then 1 else 0)) >= 2` | `sum((if ROBOT[j].ok then 1 else 0) for j in ROBOT[*]) >= 2` |
+
 ### Norm instances
 
 A norm instance is in one of six states:
@@ -988,7 +1007,8 @@ A norms-aware processor MUST, in addition to existing checks:
   variable of a quantifier or a comprehension (`Q[j]`). A name that is
   not declared or a single actor has no members, so such a predicate
   could never have a value. A variable over a range of integers MUST NOT
-  be written as `x.q`. `+`, `-`, `*`, and `/` MUST NOT have a string or
+  be written as `x.q`. A conditional MUST NOT contain a temporal
+  operator, and its branches MUST NOT be literals of different types. `+`, `-`, `*`, and `/` MUST NOT have a string or
   truth literal as an operand, and `/` MUST NOT have the literal `0` as
   its divisor. A processor that refuses numbers outside the range of
   exact numbers (F.5) MUST report such a literal in these predicates as
@@ -1347,7 +1367,7 @@ The reference implementation (`cadl` 0.3) implements norms 0.1 from
   a contract that uses one of them in a norm, a counts-as rule, or an
   `assume:` item gets no monitor, with a warning that names the
   construct, and such a `guarantee:` item is left out with a warning.
-  The Solidity monitor also refuses `*`, `/`, literals with more than
+  The Solidity monitor also refuses conditional expressions, `*`, `/`, literals with more than
   six decimals, a temporal operator inside another one, and a monitor
   whose creation code would exceed the limit of EIP-3860, and it refuses
   an observation that would make a bare name read inside a temporal
@@ -2195,7 +2215,7 @@ F.5 reads as quantifiers or comprehensions; a content that is one bounded
 temporal operator over such predicates; deadlines; `until:`; counts-as
 rules with `if:`; powers and their effects; reparations; and `assume:`
 items of these forms (for the verdict `excused`). It does not translate
-`request` fields, `now`, `state`, and a temporal operator combined with other
+`request` fields, `now`, `state`, conditional expressions, and a temporal operator combined with other
 operators or nested in another; amendments are translated as described
 above. A norm with such a part is reported as **not translated**, with
 the reason, and so is a norm whose behaviour depends on one: the
