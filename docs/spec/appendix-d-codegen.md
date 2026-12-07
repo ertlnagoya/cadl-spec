@@ -1105,14 +1105,16 @@ on the traces of the tests of the monitor, and with every
 reference-closed group of norms of the richest test contract as a
 monitor of its own. For the disclosure contract of the IW3IP study (11
 norms, a model of 104 kB in five data contracts), the deployment once
-per contract costs about 40 million gas, in transactions of at most 5
-million (EIP-7825 allows 2<sup>24</sup>), and a request costs 0.34
-million gas to create its clone, 0.35 million to begin and 7.1 million
-for its three observations, against 21.7 million to create and 9.0
+per contract costs about 43 million gas, every transaction below the
+2<sup>24</sup> of EIP-7825, and a request costs 0.34
+million gas to create its clone, 0.35 million to begin and 4.9 million
+for its three observations (5.6 million in all), against 21.7 million to create and 9.0
 million to observe for the two monitors of the same contract split into
 parts without the option (Prague and Osaka, solc 0.8.28 with one
-optimizer run). On the robot delivery example the observations cost
-about 5 % more than with the model in storage.
+optimizer run). The implementation compiles the contents that only
+read values, and the event and message terms, into functions of
+libraries; temporal operators stay interpreted. Most of the gas left in
+an observation goes to writing the state of the instance.
 
 ## D.6 Cross-reference
 
