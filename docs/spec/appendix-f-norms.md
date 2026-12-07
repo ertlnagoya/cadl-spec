@@ -1226,10 +1226,9 @@ The reference implementation (`cadl` 0.3) implements norms 0.1 from
   rules of N-5 for `for:` and for the keys of `effects:`), `cadl norms-eval` (also with regimes and amendments),
   `cadl agents-run`, and the norms monitors of every target (Python,
   OPA, Solidity). The monitors' `next_deadline` includes the deadline
-  of an instance whose period ends. Up to `cadl` 0.3.54 an unknown key
-  of `effects:` was ignored, so those versions read `for:` as absent
-  (see F.11). `cadl norms-check` does not translate a suspension with a
-  period and refuses the contract (F.12).
+  of an instance whose period ends, and `cadl norms-check` translates
+  it (F.12). Up to `cadl` 0.3.54 an unknown key of `effects:` was
+  ignored, so those versions read `for:` as absent (see F.11).
 - The SMT checks of `cadl verify` leave out `assume:` and `guarantee:`
   items that contain temporal operators and report each one as not
   checked (F.7). `cadl codegen` leaves the same items out of the
@@ -2190,8 +2189,9 @@ At each observation the environment chooses three things.
 Observations take place at the multiples of a **step** Δ: observation n
 is at time nΔ. Δ is given, or is the greatest common divisor of the
 durations of the translated deadlines, temporal operators, and
-assumptions (1 s when there are none); a given Δ must divide each of
-them. A deadline d becomes d/Δ steps and an interval w of `within`,
+assumptions, and of the periods of suspensions (`effects.for`) of the
+translated powers (1 s when there are none); a given Δ must divide each
+of them. A deadline d becomes d/Δ steps and an interval w of `within`,
 `throughout`, or `until` becomes w/Δ steps.
 
 The model is exact for the traces whose observations are the
@@ -2209,8 +2209,9 @@ smaller Δ.
 The **horizon** H bounds the instance: it ends at observation H at the
 latest. By default H = 2 + Σ (d + w + 2) over the translated obligations
 and prohibitions, with d and w the deadline and the interval of the
-content in steps (0 when absent), so that each norm can be activated,
-judged, and followed by a reparation in turn. The answers are about
+content in steps (0 when absent), plus the period in steps of each
+translated power with `for:`, so that each norm can be activated,
+suspended for a period, judged, and followed by a reparation in turn. The answers are about
 instances of at most H + 1 observations; a larger horizon covers longer
 instances.
 
@@ -2226,7 +2227,10 @@ for a content with a temporal operator, the pending candidates by their
 age with the information F.4 needs to decide them (whether an undefined
 value was seen; for `until`, also whether the prefix was undefined), and
 whether a candidate decided true or not true is still waiting for the
-norm to be judged (while it is `suspended`); for every predicate whose
+norm to be judged (while it is `suspended`); for a norm that a
+translated power suspends for a period, the steps left of the period of
+its suspension (0 when it has none, and when the norm is not
+`suspended`); for every predicate whose
 rising edge is an event, its value at the previous observation; for
 every temporal assumption, its status, and whether an assumption has
 failed; for every power whether it has been exercised, and for every
@@ -2257,10 +2261,10 @@ rules with `if:`; powers and their effects; reparations; and `assume:`
 items of these forms (for the verdict `excused`). It does not translate
 `request` fields, `now`, `state`, and a temporal operator combined with other
 operators or nested in another; amendments are translated as described
-above. A suspension with a period (`effects.for`, F.5 item 7) is not
-translated either: the reference implementation refuses a contract
-that has one, with an error that names the powers, since the model has
-no counter for a running period. A norm with such a part is reported as **not translated**, with
+above. A suspension with a period (`effects.for`, F.5 item 7) is
+translated with its counter: since Δ divides the period, the period of
+a suspension made at an observation ends at an observation, where the
+norm is active again before anything else. A norm with such a part is reported as **not translated**, with
 the reason, and so is a norm whose behaviour depends on one: the
 reparation of a norm that is not translated, the target of an effect of
 a power that is not translated, and a norm whose trigger, content, or
