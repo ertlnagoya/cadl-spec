@@ -1040,14 +1040,6 @@ A norms-aware processor MUST, in addition to existing checks:
   stays `inactive`. Two forms are common mistakes: `2.5s` is not a
   `duration_lit` (A.1), and is written `2500ms`; `'k'` is not a
   `string`, and is written `"k"`.
-{/* N-17 to N-19 are drafted on another branch (static warnings for
-    patterns P1, P2 and powers that cannot be exercised); renumber
-    N-20 if needed when the branches are merged. */}
-- **N-20.** A processor SHOULD warn when a power suspends, without
-  `for:`, an obligation or a prohibition that has a `deadline:` and no
-  `until:`, and no power of the same contract resumes or discharges it:
-  once suspended, the norm can never be judged again before its contract
-  instance ends. The warning SHOULD suggest a period (`for:`).
 
 ### Relation to the core checks
 
@@ -1231,8 +1223,7 @@ The reference implementation (`cadl` 0.3) implements norms 0.1 from
   error of N-16 for a single-quoted string says to use double quotes.
 - From the release after `cadl` 0.3.54, `cadl` implements the period
   of a suspension (`effects.for`, F.5 item 7) in `cadl check` (the
-  rules of N-5 for `for:` and for the keys of `effects:`, and N-20 as a
-  warning), `cadl norms-eval` (also with regimes and amendments),
+  rules of N-5 for `for:` and for the keys of `effects:`), `cadl norms-eval` (also with regimes and amendments),
   `cadl agents-run`, and the norms monitors of every target (Python,
   OPA, Solidity). The monitors' `next_deadline` includes the deadline
   of an instance whose period ends. Up to `cadl` 0.3.54 an unknown key
