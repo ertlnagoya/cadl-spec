@@ -299,6 +299,18 @@ as in step 6 of that observation. An observation that arrives after the
 contract instance has ended is not part of the instance and has no
 effect on it.
 
+A processor MAY serve many contract instances of one contract from one
+*model* of the contract: what the CADL file says of it (its norms,
+counts-as rules, `assume:` and `guarantee:` items, actors, lifecycle and
+temporal operators), which is read-only and the same for every instance
+of the contract (of one version, F.6). Each contract instance then keeps
+its own state (the states of its norms and items, the values observed,
+the windows of the temporal operators, the lifecycle state), which no
+other instance reads or changes, and each instance has the verdicts that
+a processor serving that instance alone would give on the same
+observations. How a host names the instance an observation belongs to
+(an address, an identifier) is not part of F.5.
+
 An observation need not change anything. An observation that carries
 only a time stamp is an observation like any other: predicates are
 evaluated and deadlines are checked at it. A passed deadline and the end
@@ -1391,6 +1403,23 @@ The reference implementation (`cadl` 0.3) implements norms 0.1 from
   numeric `deadline:` is exact. The reference implementation
   compares both with `cadl norms-eval` after every observation, the
   Solidity monitor on an EVM.
+- From `cadl` 0.3.55, `cadl codegen -t solidity --shared-model`
+  generates the monitor of a contract, with or without regimes and
+  versions, in the shared form of the
+  paragraph above (D.5, "Shared model"): the model is written once, in data contracts, and every
+  contract instance is a clone of one implementation of the monitor,
+  created by a factory, with the operations, events and verdicts of the
+  monitor of one instance. Without the option, each contract instance
+  has its own monitor, which writes the
+  model to its storage when it is created.
+- From `cadl` 0.3.55 the Solidity monitor of a contract above a limit of
+  the EVM (EIP-170, EIP-3860, or the gas of one transaction of EIP-7825)
+  may be split into monitors of parts of its norms, each of which decides
+  its norms as the monitor of the whole contract does when it gets the
+  same observations; and every call that changes a Solidity monitor
+  appends to a chain of commitments to the call and the state after it
+  (D.5, "Limits, parts and commitments"). Neither changes the operations
+  or the verdicts of F.5.
 - The Unity C# target does not monitor norms.
 - From `cadl` 0.3.26, numbers and times are exact as F.5 states.
   Up to `cadl` 0.3.25, `cadl norms-eval`, the Python monitor, and

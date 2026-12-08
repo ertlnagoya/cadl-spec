@@ -1070,6 +1070,111 @@ unauthorised acts, and the next deadline, on the example traces, the
 traces of its test suite, random traces, and a long trace. The Rego
 runs in `opa eval`, the Solidity on an EVM.
 
+**Limits, parts and commitments.** From `cadl` 0.3.55 `cadl codegen -t
+solidity` also estimates from above the gas of the creation of a
+monitor, which writes the model of the contract to storage, and refuses
+a monitor above the gas of one transaction of EIP-7825
+(2<sup>24</sup>, from the Osaka fork) as it refuses one above EIP-170
+and EIP-3860; `--creation-gas-limit GAS` sets another limit (0 none, for
+a network without EIP-7825). It prints the three estimates and their
+headroom; they hold for solc 0.8.24 to 0.8.37 with 1 to 200 optimizer
+runs. A contract whose monitor is above a limit is split
+(`--split-norms auto`, the default) into monitors of parts of its norms,
+`<Contract>Part<k>NormsMonitor`: the norms are put into groups closed
+under their references (a power and the norms its `effects:` name, a
+norm and its reparation or the norm an amendment transforms it into,
+the powers over one act, the norms that read the institutional event of
+one counts-as rule; over every version with `--version`), and the
+groups are put together, in their order, in as few parts as fit. A part
+has the counts-as rules whose events its norms read (the first part also
+those that no norm reads), every `assume:` item and the lifecycle; the
+`guarantee:` items are in the first part. When a host gives every part
+the same observations, including the lifecycle state, each part decides
+its norms as the monitor of the whole contract does; the reference
+implementation compares the two on random traces. `--split-norms groups`
+gives every group a monitor of its own, and `--split-norms off` refuses
+the contract; a group that alone is above a limit is refused. From
+0.3.55 `settle` and `onViolation` are in the library `CadlNormsActs`,
+which keeps the runtime code of the monitor with versions and regimes
+at most 22.6 kB.
+
+Every call of the reporter (`begin`, `addQuantities`, `observe`,
+`finish`) and of the orchestrator (`setRegime`, `setVersion`) appends to
+a chain of commitments: `commitment()` is
+c<sub>k</sub> = keccak256(abi.encode(c<sub>k−1</sub>,
+keccak256(calldata), s<sub>k</sub>)), with c<sub>0</sub> = 0,
+`commitments()` is k, and the event `Commitment(seq, input, state,
+commitment)` gives the parts. The state hash s<sub>k</sub> covers the
+counters of the instance, the time of the last observation, the
+lifecycle state, the failed assumption and the record of every norm and
+item after the call. A party that replays the calls on another copy of
+the monitor, on or off chain, gets the same chain, so the first call
+whose state differs from a claimed chain can be found. Re-running only
+that call on chain would need the full state before it (the values kept
+and the windows of the temporal operators), which the chain does not
+hold.
+
+**Shared model.** From `cadl` 0.3.55, `cadl codegen -t solidity
+--shared-model` generates the monitor of a contract, with or without
+regimes, and of a contract that follows the versions of a run
+(`--version`, K.11), with or without regimes, so that many
+contract instances share one model (F.5, "Contract instances"). The file
+of the monitor then holds:
+
+- the libraries of the monitor, as without the option;
+- the data contracts `<Monitor>Data0`, `<Monitor>Data1`, ...: the model,
+  encoded as ABI records (`abi.encode` of the structs of the monitor,
+  grouped by kind, with tables of offsets), cut into chunks of at most
+  24 000 bytes, one data contract each, as many as the model needs. The
+  runtime code of a data contract is a STOP byte followed by its chunk,
+  so each is below the 24 576 bytes of EIP-170 and its creation code
+  below the 49 152 bytes of EIP-3860 whatever the size of the model;
+- `<Monitor>`, the implementation: the interpreter of the monitor, which
+  reads the model with EXTCODECOPY. Its constructor locks it;
+  `initialize(reporter, model)`, which takes the reporter and the
+  addresses of the data contracts in order, replaces the constructor of
+  the monitor and can be called once (`initialize(reporter,
+  orchestrator, model)` for a contract that some regime does not have in
+  force, or that follows versions: the orchestrator calls `setRegime` or
+  `setVersion`, and the regimes, or the definitions of the contract in
+  every version, are part of the model);
+- `CadlNormsMonitorFactory`, created with the implementation and the
+  data contracts: `create(reporter)` (`create(reporter, orchestrator)`
+  with regimes or versions) creates a clone of the implementation (EIP-1167),
+  initializes it and emits `MonitorCreated(monitor, reporter)`.
+
+A host deploys the libraries, the data contracts, the implementation
+and the factory once per contract, and calls `create` once per contract
+instance. The clone has the operations, events and queries of the
+monitor (`begin`, `observe`, `addQuantities`, `finish`, the commitments)
+and keeps only the state of its instance; the operators of a content
+with two or more temporal operators, or of a General content, are
+copied from the model into the clone the first time the norm is noted.
+With versions, the clone keeps its own norms, each with the definition
+it follows, and its own items, and amends them when a version takes
+effect, as F.6 states and as the monitor of one instance does; with
+regimes, the regimes of every version are part of the model and the
+clone follows K.11, "Versions and regimes".
+The reference implementation compares the clone with `cadl norms-eval`
+on the traces of the tests of the monitor, with and without regimes, on
+random runs of versions, and with every
+reference-closed group of norms of the richest test contract as a
+monitor of its own. For the disclosure contract of the IW3IP study (11
+norms, a model of 104 kB in five data contracts), the deployment once
+per contract costs about 44 million gas, every transaction below the
+2<sup>24</sup> of EIP-7825, and a request costs 0.34
+million gas to create its clone, 0.21 million to begin and 2.4 million
+for its three observations (3.0 million in all), against 21.7 million to create and 9.0
+million to observe for the two monitors of the same contract split into
+parts without the option (Prague and Osaka, solc 0.8.28 with one
+optimizer run). The implementation compiles the contents that only
+read values, and the event and message terms, into functions of
+libraries; temporal operators stay interpreted. It keeps the state of
+an instance in few storage words: a value of a quantity in one word, the
+states of 16 norms in one, an observation (its times and lifecycle
+state) in one, and the times of a norm only once they are not zero; the state hash of the commitments is the same. An instance
+has at most 2<sup>32</sup> observations.
+
 ## D.6 Cross-reference
 
 - [Appendix A §A.9](./appendix-a-syntax.md#a9-codegen-block) — EBNF.
