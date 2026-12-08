@@ -1114,14 +1114,18 @@ that call on chain would need the full state before it (the values kept
 and the windows of the temporal operators), which the chain does not
 hold.
 
-**Shared model.** From `cadl` 0.3.55, `cadl codegen -t solidity
---shared-model` generates the monitor of a contract, with or without
+**Shared model.** From `cadl` 0.3.55, `cadl codegen -t solidity`
+generates by default the monitor of a contract, with or without
 regimes, and of a contract that follows the versions of a run
 (`--version`, K.11), with or without regimes, so that many
-contract instances share one model (F.5, "Contract instances"). The file
-of the monitor then holds:
+contract instances share one model (F.5, "Contract instances").
+`--per-instance` generates instead the form of `cadl` 0.3.54 and
+before: each contract instance has its own monitor, created with a
+constructor, which writes the model to its storage (simpler to deploy
+for a contract with few instances). The two forms have the same
+operations, events and verdicts. The file of the shared monitor holds:
 
-- the libraries of the monitor, as without the option;
+- the libraries of the monitor, as in the per-instance form;
 - the data contracts `<Monitor>Data0`, `<Monitor>Data1`, ...: the model,
   encoded as ABI records (`abi.encode` of the structs of the monitor,
   grouped by kind, with tables of offsets), cut into chunks of at most
