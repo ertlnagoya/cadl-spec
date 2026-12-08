@@ -1452,15 +1452,15 @@ The reference implementation (`cadl` 0.3) implements norms 0.1 from
   numeric `deadline:` is exact. The reference implementation
   compares both with `cadl norms-eval` after every observation, the
   Solidity monitor on an EVM.
-- From `cadl` 0.3.55, `cadl codegen -t solidity --shared-model`
-  generates the monitor of a contract, with or without regimes and
-  versions, in the shared form of the
+- From `cadl` 0.3.55, `cadl codegen -t solidity` generates by default
+  the monitor of a contract, with or without regimes and versions, in
+  the shared form of the
   paragraph above (D.5, "Shared model"): the model is written once, in data contracts, and every
   contract instance is a clone of one implementation of the monitor,
   created by a factory, with the operations, events and verdicts of the
-  monitor of one instance. Without the option, each contract instance
-  has its own monitor, which writes the
-  model to its storage when it is created.
+  monitor of one instance. With `--per-instance` (the form of `cadl`
+  0.3.54 and before), each contract instance has its own monitor, which
+  writes the model to its storage when it is created.
 - From `cadl` 0.3.55 the Solidity monitor of a contract above a limit of
   the EVM (EIP-170, EIP-3860, or the gas of one transaction of EIP-7825)
   may be split into monitors of parts of its norms, each of which decides
