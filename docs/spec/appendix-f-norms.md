@@ -127,7 +127,8 @@ norm_violation  = [ "severity:"   , severity ] ,
 power_effects   = [ "activate:"  , { "-" , identifier } ] ,
                   [ "suspend:"   , { "-" , identifier } ] ,
                   [ "resume:"    , { "-" , identifier } ] ,
-                  [ "discharge:" , { "-" , identifier } ] ;
+                  [ "discharge:" , { "-" , identifier } ] ,
+                  [ "for:"       , duration_lit ] ;
 
 amendment_policy = "carry_over" | "discharge"
                  | ( "transform:" , identifier ) ;
@@ -136,6 +137,13 @@ counts_as_def   = "when:"    , ( message_event | predicate ) ,
                   "creates:" , identifier ,
                   [ "if:"      , predicate ] ;
 ```
+
+The `for:` of `power_effects` is the *period* of the suspensions that
+the power makes (F.5, item 7): a `duration_lit` greater than zero, or a
+positive integer number of seconds. It applies to every norm in the
+`suspend:` of the same power and is allowed only with a non-empty
+`suspend:` (N-5). A power without `for:` suspends until the norm is
+resumed or discharged, as before.
 
 A `norm_event` or `norm_content` is read as follows. A string of the
 form `A -> B : m` is a `message_event`. A string that consists of a
@@ -299,6 +307,18 @@ separately, after that observation, and the norms are then settled
 as in step 6 of that observation. An observation that arrives after the
 contract instance has ended is not part of the instance and has no
 effect on it.
+
+A processor MAY serve many contract instances of one contract from one
+*model* of the contract: what the CADL file says of it (its norms,
+counts-as rules, `assume:` and `guarantee:` items, actors, lifecycle and
+temporal operators), which is read-only and the same for every instance
+of the contract (of one version, F.6). Each contract instance then keeps
+its own state (the states of its norms and items, the values observed,
+the windows of the temporal operators, the lifecycle state), which no
+other instance reads or changes, and each instance has the verdicts that
+a processor serving that instance alone would give on the same
+observations. How a host names the instance an observation belongs to
+(an address, an identifier) is not part of F.5.
 
 An observation need not change anything. An observation that carries
 only a time stamp is an observation like any other: predicates are
@@ -599,7 +619,7 @@ A norm instance is in one of six states:
 | --- | --- |
 | `inactive` | Not yet in force. |
 | `active` | In force; an obligation or prohibition is being judged. |
-| `suspended` | Temporarily not in force (by a power). Its deadline and window clocks stop. |
+| `suspended` | Temporarily not in force (by a power), until it is resumed or discharged or, for a suspension with a period, until the period ends (item 7). Its deadline and window clocks stop. |
 | `fulfilled` | An obligation whose content was brought about in time, or a prohibition whose window closed without the content occurring. |
 | `violated` | An obligation whose deadline passed without the content, or a prohibition whose content occurred. |
 | `discharged` | Ended without being fulfilled or violated: by `until:`, by a power, by the end of the contract instance, or by an amendment (F.6). |
@@ -671,6 +691,27 @@ prohibition reports only its first violation.
    active, the effects do not apply (the institutional event itself
    still exists for other norms); a processor that monitors norms
    SHOULD record the act as unauthorised.
+
+   A power with `for: D` suspends for a period. When it suspends a norm
+   instance at an observation whose time (its clock, under "Contracts
+   not in force" below) is `s`, the instance is `suspended` as by any
+   power, and its *resumption time* is `s + D`. At the first observation
+   whose time is at or after the resumption time the instance becomes
+   `active` again **as of the resumption time**, before anything else is
+   done at that observation (see "Order within one observation"): the
+   time spent `suspended` ends there, so its deadline or window runs on
+   from the resumption time with the time that was left, and the
+   observation judges it in step 4. Instances whose periods have ended
+   are resumed in the order of their resumption times, then in the
+   order of declaration. A resume or a discharge of the instance before
+   then (also by its `until:`) ends the period with the suspension.
+   Since `suspend` applies only to an active norm, a power that suspends
+   the instance again while it is suspended does nothing: it neither
+   extends nor shortens the period. A period belongs to one suspension:
+   once the instance is active again, a later suspension by a power
+   without `for:` has no period. A processor that tells its caller when
+   to observe next (a monitor) SHOULD include the deadline of an
+   instance whose period ends, the resumption time plus the time left.
 8. **Violation.** When a norm instance becomes `violated`, its
    `on_violation:` applies: a violation with the given `severity:`
    (default `Major`) and the norm `id` as label is reported, the
@@ -708,7 +749,10 @@ state left by the previous one. Before step 1 it evaluates the
 `assume:` items and then the `guarantee:` items of the contract, so an
 assumption that fails at an observation excuses the violations of that
 observation; and at the first observation of the instance it first
-activates the norms that become active when the instance starts.
+activates the norms that become active when the instance starts. Before
+all of these, and before an amendment that takes effect at the
+observation (F.6), it resumes the norm instances whose periods have
+ended (item 7).
 
 1. create the institutional events of the `counts_as:` rules;
 2. apply the effects of powers (item 7), power by power in the order
@@ -771,7 +815,12 @@ The norm instances keep their states while the contract is not in
 force. As for a norm instance that a power suspends, their deadline and
 window clocks stop and content does not count; unlike it, an `active`
 instance stays `active`, so a power can still suspend or resume it once
-the contract is in force again. The instance starts at the first
+the contract is in force again. The period of a suspension (item 7) is
+measured on the clock as well: it does not run while the contract is
+not in force, and an instance is not resumed by its period at an
+observation at which the contract is not in force; the time reported
+for the resumption is the time stamp at which the clock reaches the
+resumption time. The instance starts at the first
 observation of the projection; when that observation ends the instance
 while the contract is not in force, the norms that become active when
 the instance starts are activated there before the settlement. An
@@ -864,7 +913,7 @@ its norm in the **old** version:
 
 | `on_amendment:` | Effect |
 | --- | --- |
-| `carry_over` (default) | The instance continues under the norm with the same `id` in the new version, keeping its state, the time already elapsed against its deadline, and the count of a norm with `limit:` (F.5, item 9). It is `discharged` instead when the new version has no norm with that `id` or when that norm has a different `kind`. If the content changes, the instance is judged on the new content from this observation on, and its pending candidates (the candidates that step 4 has not yet judged, F.5, including one whose content was decided while the instance was suspended) are dropped; otherwise they are kept. If the elapsed time already exceeds the new deadline (elapsed time equal to it does not), the window has closed. An instance without a pending candidate is then decided when the new version takes effect, before step 1: an obligation, also a suspended one, becomes `violated`, and a prohibition, also a suspended one, becomes `fulfilled`. An instance with a pending candidate stays in force and gets no new candidate, and step 4 decides it when it judges its candidates, which for a suspended instance happens only after it is resumed: a candidate whose content holds fulfils an obligation or violates a prohibition, and when none holds the obligation becomes `violated` and the prohibition `fulfilled`. The verdict is thus the one that the new version gives when it applies from the start of the instance, whenever the pending candidates lie within the new window; a pending candidate outside it still counts, because it arose under the old version. A suspended instance with a pending candidate that is never resumed ends `pending` when the contract instance ends (F.5). |
+| `carry_over` (default) | The instance continues under the norm with the same `id` in the new version, keeping its state, the time already elapsed against its deadline, the count of a norm with `limit:` (F.5, item 9), and the resumption time of a suspension with a period (F.5, item 7), whatever `for:` the powers of the new version have. It is `discharged` instead when the new version has no norm with that `id` or when that norm has a different `kind`. If the content changes, the instance is judged on the new content from this observation on, and its pending candidates (the candidates that step 4 has not yet judged, F.5, including one whose content was decided while the instance was suspended) are dropped; otherwise they are kept. If the elapsed time already exceeds the new deadline (elapsed time equal to it does not), the window has closed. An instance without a pending candidate is then decided when the new version takes effect, before step 1: an obligation, also a suspended one, becomes `violated`, and a prohibition, also a suspended one, becomes `fulfilled`. An instance with a pending candidate stays in force and gets no new candidate, and step 4 decides it when it judges its candidates, which for a suspended instance happens only after it is resumed: a candidate whose content holds fulfils an obligation or violates a prohibition, and when none holds the obligation becomes `violated` and the prohibition `fulfilled`. The verdict is thus the one that the new version gives when it applies from the start of the instance, whenever the pending candidates lie within the new window; a pending candidate outside it still counts, because it arose under the old version. A suspended instance with a pending candidate that is never resumed ends `pending` when the contract instance ends (F.5). |
 | `discharge` | The instance is `discharged`. |
 | `transform: X` | The instance is `discharged`, and the norm `X` of the new version is activated if it is `inactive`, with the time already elapsed counted against its deadline (for an obligation or prohibition; for a permission or power the time has no effect). If `X` is not `inactive`, nothing more happens. |
 
@@ -926,7 +975,11 @@ A norms-aware processor MUST, in addition to existing checks:
   obligation or a prohibition.
 - **N-5.** `effects:` is allowed only for a power, and a power MUST have
   at least one effect. Every name in `effects:` MUST be the `id` of a
-  norm of the same contract other than the power itself.
+  norm of the same contract other than the power itself. The keys of
+  `effects:` MUST be among `activate`, `suspend`, `resume`,
+  `discharge`, and `for`. `for:` MUST be a `duration_lit` greater than
+  zero or a positive integer number of seconds, and is allowed only
+  when `suspend:` names at least one norm.
 - **N-6.** `on_violation.reparation` MUST name an obligation or a
   prohibition of the same contract that has no `trigger:`. Following
   `reparation:` from any norm MUST NOT lead back to that norm.
@@ -1200,6 +1253,14 @@ The reference implementation (`cadl` 0.3) implements norms 0.1 from
   both blocks to the IR of F.9. The error of N-4 and N-16 for a
   fractional duration says how to write it (`2.5s` as `2500ms`), and the
   error of N-16 for a single-quoted string says to use double quotes.
+- From the release after `cadl` 0.3.54, `cadl` implements the period
+  of a suspension (`effects.for`, F.5 item 7) in `cadl check` (the
+  rules of N-5 for `for:` and for the keys of `effects:`), `cadl norms-eval` (also with regimes and amendments),
+  `cadl agents-run`, and the norms monitors of every target (Python,
+  OPA, Solidity). The monitors' `next_deadline` includes the deadline
+  of an instance whose period ends, and `cadl norms-check` translates
+  it (F.12). Up to `cadl` 0.3.54 an unknown key of `effects:` was
+  ignored, so those versions read `for:` as absent (see F.11).
 - The SMT checks of `cadl verify` leave out `assume:` and `guarantee:`
   items that contain temporal operators and report each one as not
   checked (F.7). `cadl codegen` leaves the same items out of the
@@ -1411,6 +1472,23 @@ The reference implementation (`cadl` 0.3) implements norms 0.1 from
   numeric `deadline:` is exact. The reference implementation
   compares both with `cadl norms-eval` after every observation, the
   Solidity monitor on an EVM.
+- From `cadl` 0.3.55, `cadl codegen -t solidity` generates by default
+  the monitor of a contract, with or without regimes and versions, in
+  the shared form of the
+  paragraph above (D.5, "Shared model"): the model is written once, in data contracts, and every
+  contract instance is a clone of one implementation of the monitor,
+  created by a factory, with the operations, events and verdicts of the
+  monitor of one instance. With `--per-instance` (the form of `cadl`
+  0.3.54 and before), each contract instance has its own monitor, which
+  writes the model to its storage when it is created.
+- From `cadl` 0.3.55 the Solidity monitor of a contract above a limit of
+  the EVM (EIP-170, EIP-3860, or the gas of one transaction of EIP-7825)
+  may be split into monitors of parts of its norms, each of which decides
+  its norms as the monitor of the whole contract does when it gets the
+  same observations; and every call that changes a Solidity monitor
+  appends to a chain of commitments to the call and the state after it
+  (D.5, "Limits, parts and commitments"). Neither changes the operations
+  or the verdicts of F.5.
 - The Unity C# target does not monitor norms.
 - From `cadl` 0.3.26, numbers and times are exact as F.5 states.
   Up to `cadl` 0.3.25, `cadl norms-eval`, the Python monitor, and
@@ -1630,6 +1708,16 @@ lowered to the IR), and SHOULD report them as undeclared extension
 keys. Processors that do not implement the extension MUST NOT reject
 such files; they SHOULD emit a single informational diagnostic per
 file.
+
+The `for:` of a power's `effects:` was added to norms 0.1 without a new
+version of the extension. A file without it means what it meant before.
+A processor that implements norms 0.1 without `for:` and ignores
+unknown keys of `effects:` (as `cadl` up to 0.3.54 did) reads a
+suspension with a period as one without, which never ends unless a
+power resumes or discharges the norm; authors who need such processors
+to judge their files SHOULD not use `for:`. N-5 now requires an error
+for an unknown key of `effects:`, so that a later key cannot be misread
+in the same way.
 
 ## F.12 Design-time checking by a model checker {/* #f12-design-time-checking */}
 
@@ -2150,8 +2238,9 @@ At each observation the environment chooses three things.
 Observations take place at the multiples of a **step** Δ: observation n
 is at time nΔ. Δ is given, or is the greatest common divisor of the
 durations of the translated deadlines, temporal operators, and
-assumptions (1 s when there are none); a given Δ must divide each of
-them. A deadline d becomes d/Δ steps and an interval w of `within`,
+assumptions, and of the periods of suspensions (`effects.for`) of the
+translated powers (1 s when there are none); a given Δ must divide each
+of them. A deadline d becomes d/Δ steps and an interval w of `within`,
 `throughout`, or `until` becomes w/Δ steps.
 
 The model is exact for the traces whose observations are the
@@ -2169,8 +2258,9 @@ smaller Δ.
 The **horizon** H bounds the instance: it ends at observation H at the
 latest. By default H = 2 + Σ (d + w + 2) over the translated obligations
 and prohibitions, with d and w the deadline and the interval of the
-content in steps (0 when absent), so that each norm can be activated,
-judged, and followed by a reparation in turn. The answers are about
+content in steps (0 when absent), plus the period in steps of each
+translated power with `for:`, so that each norm can be activated,
+suspended for a period, judged, and followed by a reparation in turn. The answers are about
 instances of at most H + 1 observations; a larger horizon covers longer
 instances.
 
@@ -2186,7 +2276,10 @@ for a content with a temporal operator, the pending candidates by their
 age with the information F.4 needs to decide them (whether an undefined
 value was seen; for `until`, also whether the prefix was undefined), and
 whether a candidate decided true or not true is still waiting for the
-norm to be judged (while it is `suspended`); for every predicate whose
+norm to be judged (while it is `suspended`); for a norm that a
+translated power suspends for a period, the steps left of the period of
+its suspension (0 when it has none, and when the norm is not
+`suspended`); for every predicate whose
 rising edge is an event, its value at the previous observation; for
 every temporal assumption, its status, and whether an assumption has
 failed; for every power whether it has been exercised, and for every
@@ -2217,9 +2310,12 @@ rules with `if:`; powers and their effects; reparations; `limit: n`, as a
 count from 0 to n + 1 per norm instance (the state space grows by that
 factor); and `assume:`
 items of these forms (for the verdict `excused`). It does not translate
-`request` fields, `now`, `state`, and a
-temporal operator combined with other operators or nested in another; amendments are translated as described
-above. A norm with such a part is reported as **not translated**, with
+`request` fields, `now`, `state`, and a temporal operator combined with other
+operators or nested in another; amendments are translated as described
+above. A suspension with a period (`effects.for`, F.5 item 7) is
+translated with its counter: since Δ divides the period, the period of
+a suspension made at an observation ends at an observation, where the
+norm is active again before anything else. A norm with such a part is reported as **not translated**, with
 the reason, and so is a norm whose behaviour depends on one: the
 reparation of a norm that is not translated, the target of an effect of
 a power that is not translated, and a norm whose trigger, content, or
