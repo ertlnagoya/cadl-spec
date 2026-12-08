@@ -1117,7 +1117,7 @@ hold.
 **Shared model.** From `cadl` 0.3.55, `cadl codegen -t solidity
 --shared-model` generates the monitor of a contract, with or without
 regimes, and of a contract that follows the versions of a run
-(`--version`, K.11) when none of the versions has regimes, so that many
+(`--version`, K.11), with or without regimes, so that many
 contract instances share one model (F.5, "Contract instances"). The file
 of the monitor then holds:
 
@@ -1152,7 +1152,9 @@ with two or more temporal operators, or of a General content, are
 copied from the model into the clone the first time the norm is noted.
 With versions, the clone keeps its own norms, each with the definition
 it follows, and its own items, and amends them when a version takes
-effect, as F.6 states and as the monitor of one instance does.
+effect, as F.6 states and as the monitor of one instance does; with
+regimes, the regimes of every version are part of the model and the
+clone follows K.11, "Versions and regimes".
 The reference implementation compares the clone with `cadl norms-eval`
 on the traces of the tests of the monitor, with and without regimes, on
 random runs of versions, and with every
