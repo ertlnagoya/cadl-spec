@@ -372,8 +372,11 @@ M-0 to M-13 (`cadl check`), the report of M.6 (`cadl purpose-report`),
 the findings of M.7 and the exclusion of M.11 (`cadl amend-diff`), the
 impact of M.8 (`cadl purpose-impact`) and the IR addition of M.9
 (`cadl sim-ir`). The keys are kept apart from the AST of the norms, as
-those of Appendix J. Not provided: writing the interests and basis into
-the traces of the generated monitors, a view in CADL Explorer, and
+those of Appendix J. From `cadl` 0.3.56 a record of a violation has the
+interests and the basis of the norm (M.9) in `cadl norms-eval` and in
+the generated Python and Rego monitors; the event of a violation of the
+Solidity monitor gives the id of the norm only. CADL Explorer shows the
+report, the impact and the findings from version 1.14.0. Not provided:
 matching a provision by its structure rather than by a prefix of its
 text.
 
