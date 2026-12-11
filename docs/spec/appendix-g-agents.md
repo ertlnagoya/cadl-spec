@@ -254,7 +254,10 @@ A norm instance takes part while it is **in force at the boundary**.
 The flag is an addition to F.5; the states and verdicts of F.5 are
 unchanged.
 
-- A permission is in force while its instance is `active`.
+- A permission is in force while its instance is `active`. A
+  permission with a `deadline:` is not in force at a message later than
+  its deadline, also before the next observation discharges it (F.5,
+  item 4): the deadline is compared with the time of the message.
 - A prohibition is in force while its instance is `active`. When the
   instance becomes `violated`, the prohibition **stays in force**: the
   violation is reported once (F.5) but does not lift the prohibition.
