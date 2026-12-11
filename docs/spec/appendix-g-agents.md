@@ -267,6 +267,11 @@ unchanged.
   which it is not carried over (F.6); the end of the contract
   instance. `suspend` and `resume` effects that name it put it out of
   force and back, also after a violation.
+- A prohibition with `limit: n` (F.5, item 9) is in force while its
+  instance is `active` and its count has reached `n`: it applies to the
+  message that would be an occurrence beyond the limit. The count is
+  that of the observations, which at the boundary are the messages that
+  were allowed.
 
 A norm instance in force **applies** to `m` when its content matches
 `m` (G.4) and the sender of `m` is its bearer. A derived instance of a
