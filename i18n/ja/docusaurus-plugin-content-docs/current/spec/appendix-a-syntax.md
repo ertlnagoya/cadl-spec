@@ -478,7 +478,8 @@ factor           = "(" , predicate , ")"
                  | indexed_ref ;
 function_call    = identifier , "(" , [ arg_list ] , ")" ;
 arg_list         = arg , { "," , arg } ;
-arg              = predicate | comprehension ;
+arg              = predicate | comprehension | named_arg ;
+named_arg        = identifier , "=" , predicate ;
 comprehension    = predicate , "for" , identifier , "in" ,
                    ( range_expr | arith_expr ) ;
 member_access    = indexed_ref , "." , identifier , { "." , identifier } ;

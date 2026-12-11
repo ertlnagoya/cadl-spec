@@ -159,7 +159,13 @@ and MUST be quoted inside a flow sequence, as for every scalar of
 A `message_event` `S -> R : m` **occurs** at an observation that
 carries a message with the name `m` whose sender matches `S` and whose
 receiver matches `R`; when `m` is written with arguments, they must
-equal the arguments of the message. An actor reference matches a
+equal the arguments of the message. Positional arguments `m(a, b)`
+require a list of arguments of the same length, equal element by
+element. Named arguments `m(k = a, l = b)` require an object of
+arguments that has each of the names with an equal value; it may have
+other names. A call has either positional or named arguments, and a
+name is written once; named arguments are written only in the message
+of a `message_event` (N-16). An actor reference matches a
 concrete actor of a message as follows, wherever a `message_event`
 stands: in a `trigger:`, an `until:`, a `content:`, and the `when:` of
 a `counts_as:` rule.
@@ -1066,7 +1072,9 @@ A norms-aware processor MUST, in addition to existing checks:
   exact numbers (F.5) MUST report such a literal in these predicates as
   an error. The message of a `message_event` in these places MUST be an
   identifier or a call whose arguments are such expressions without
-  wildcard or range references. A norm or rule that does not satisfy
+  wildcard or range references, either all positional or all named
+  (`k = a`), each name written once. A named argument MUST NOT appear
+  anywhere else. A norm or rule that does not satisfy
   N-16 could never be evaluated, so it is an error and not a norm that
   stays `inactive`. Two forms are common mistakes: `2.5s` is not a
   `duration_lit` (A.1), and is written `2500ms`; `'k'` is not a
@@ -1909,7 +1917,11 @@ At each observation the environment chooses three things.
    messages (sender, receiver, name, arguments) that the message events
    of the translated triggers, `until:`s, contents of obligations,
    prohibitions and powers, and `when:`s of counts-as rules denote in
-   the instance. A message that no such term matches does not change
+   the instance. For named arguments, the message events are the
+   messages whose arguments are any non-empty choice of the names these
+   terms give, each with one of the values they give it; a term matches
+   those that have its names with equal values (F.3). A message that no
+   such term matches does not change
    the state of a translated norm and is left out. The environment
    chooses a subset of the message events; each occurs at most once in
    an observation, in a fixed order (the order of the model).
