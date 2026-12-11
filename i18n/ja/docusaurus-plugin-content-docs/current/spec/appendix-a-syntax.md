@@ -458,7 +458,9 @@ codegen_def = [ "target:"   , hyphen_name ] ,
 `predicate` は，1つのYAML文字列スカラーの中に書く。
 
 ```ebnf
-predicate        = or_expr ;
+predicate        = or_expr
+                 | conditional ;
+conditional      = "if" , predicate , "then" , predicate , "else" , predicate ;
 or_expr          = and_expr , { "OR" , and_expr } ;
 and_expr         = not_expr , { "AND" , not_expr } ;
 not_expr         = "NOT" , not_expr
@@ -493,6 +495,13 @@ indexed_ref      = identifier ,
 （`a < b < c` は述語ではない）。量化子の有効範囲は，右方向へ可能な限り広くとる。
 トークンの間の空白は無視する。
 
+条件式 `conditional` の `if C then A else B` は，`C` が成り立つとき `A` の値を，成り立たないとき
+`B` の値を持つ。条件式はどの演算子よりも弱く結合し，その `else` の分岐は量化子と同じく右方向へ
+可能な限り広くとる。したがって被演算子とするときは括弧で囲む（`40 * (if signed then 1 else 0) + score`）。
+`A` と `B` は同じ型（ともに真理値，ともに数，またはともに文字列）でなければならない。
+処理系は，型の異なるリテラルである分岐を誤りとして報告しなければならない。観測の上での値は
+規範拡張が定める（[付録FのF.5節](./appendix-f-norms.md)の「条件式」）。
+
 `comprehension` は集約関数の引数であり，束縛された識別子の値ごとに，その `predicate` を
 1回評価する。たとえば `sum(ROBOT[i].goal_count for i in 1..N)` や
 `sum(r.load for r in ROBOT[*])` である。
@@ -518,6 +527,7 @@ indexed_ref      = identifier ,
 
 ```
 AND    OR    NOT    true    false    for all    exists    in
+if     then   else
 ```
 
 単独の `for`（内包表記を導入する）と `all` は予約語ではない。`IN`（大文字。モニターの

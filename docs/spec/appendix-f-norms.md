@@ -617,6 +617,25 @@ agrees with the quantified forms that earlier versions of this
 appendix gave as their meaning, and with the use of `count(A[*]...)` in
 the examples.
 
+### Conditional expressions
+
+A conditional `if C then A else B` (Appendix A, A.10) has, at an
+observation, the value of `A` when `C` is true there and the value of
+`B` when `C` is false; only that branch is evaluated, so a branch that
+has no value does not matter when the other one is taken. When `C` has
+no value, or is undecided, neither has the conditional. `C` is a truth
+value as for `NOT` (a number is true when it is not 0). A conditional
+MUST NOT contain a temporal operator (N-16): its value is the value at
+one observation. A wildcard or range reference in `C` is rewritten
+within `C`, as `C` is a predicate on its own; one in `A` or `B` is
+rewritten at the smallest comparison that contains the conditional, as
+in any other operand.
+
+| Predicate | Stands for |
+| --- | --- |
+| `GOV.tier == (if ROBOT[*].ok then 1 else 0)` | `GOV.tier == (if (for all j in ROBOT[*]: ROBOT[j].ok) then 1 else 0)` |
+| `sum((if ROBOT[*].ok then 1 else 0)) >= 2` | `sum((if ROBOT[j].ok then 1 else 0) for j in ROBOT[*]) >= 2` |
+
 ### Norm instances
 
 A norm instance is in one of six states:
@@ -1066,7 +1085,8 @@ A norms-aware processor MUST, in addition to existing checks:
   variable of a quantifier or a comprehension (`Q[j]`). A name that is
   not declared or a single actor has no members, so such a predicate
   could never have a value. A variable over a range of integers MUST NOT
-  be written as `x.q`. `+`, `-`, `*`, and `/` MUST NOT have a string or
+  be written as `x.q`. A conditional MUST NOT contain a temporal
+  operator, and its branches MUST NOT be literals of different types. `+`, `-`, `*`, and `/` MUST NOT have a string or
   truth literal as an operand, and `/` MUST NOT have the literal `0` as
   its divisor. A processor that refuses numbers outside the range of
   exact numbers (F.5) MUST report such a literal in these predicates as
@@ -2320,7 +2340,9 @@ a set, `A[j+1].q` for a quantifier variable `j`) with a literal or with
 `NOT`, the quantifiers `exists` and `for all`, the aggregates `count`,
 `min`, and `max` of comprehensions over a set or a range, comparisons
 of two quantities, arithmetic, `sum`, and `avg` (linear ones for every
-value, others over a given or assumed domain), and wildcard and range
+value, others over a given or assumed domain), conditional expressions
+(their condition and both branches are read like the parts of a
+predicate), and wildcard and range
 references in predicates, which
 F.5 reads as quantifiers or comprehensions; a content that is one bounded
 temporal operator over such predicates; deadlines, also that of a
