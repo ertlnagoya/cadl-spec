@@ -81,7 +81,7 @@ takes a first step from the norms of a contract to the parameters.
 | **Norm** | An obligation, permission, prohibition, or power of one bearer, declared in a contract. |
 | **Obligation** | The bearer must bring about its `content` (make a predicate true or make an event occur), by the `deadline:` if one is given. |
 | **Prohibition** | The bearer must not bring about its `content` while the norm is active (and, if a `deadline:` is given, only within that window). |
-| **Permission** | The bearer may bring about its `content`. A permission is never violated; it records what is allowed. |
+| **Permission** | The bearer may bring about its `content`, until the `deadline:` if one is given. A permission is never violated; it records what is allowed. |
 | **Power** | The bearer can perform an institutional act (its `content`) that changes the state of other norms of the contract (`effects:`). A power is neither fulfilled nor violated. |
 | **Institutional event** | A named event of a contract that is created by a `counts_as:` rule from a message or a condition, for example "this message counts as a reassignment". |
 | **Contract instance** | One execution of a contract, as in [Appendix E](./appendix-e-sos-dsl.md). F.5 says when it starts and ends. |
@@ -660,7 +660,11 @@ prohibition reports only its first violation.
    exactly the end of the window is a violation. A suspended prohibition
    is not judged.
 4. **Permission and power.** They stay `active` until they are
-   discharged.
+   discharged. A permission with a `deadline:` becomes `discharged`
+   when the deadline, measured from the activation time without the
+   time spent `suspended`, has passed; at exactly the deadline it is
+   still `active`. The discharge takes place at the first observation
+   after the deadline.
 5. **Discharge.** A norm instance that is `active` or `suspended`
    becomes `discharged` when its `until:` occurs, whatever its
    deadline, or when a power discharges it.
@@ -725,7 +729,9 @@ prohibition reports only its first violation.
    the event, is one occurrence, so one observation can add several.
    Occurrences while the norm is `suspended` do not count. A permission
    becomes `discharged` at the observation at which the count reaches
-   `n`; the n-th occurrence is permitted. A prohibition becomes
+   `n`; the n-th occurrence is permitted. With a `deadline:` it is
+   `discharged` when the deadline passes before the count reaches `n`
+   (item 4). A prohibition becomes
    `violated` at the observation at which an occurrence makes the count
    greater than `n`, and otherwise ends as in item 3 and item 6 (the
    count does not change its verdict while it is at most `n`). Items 2
@@ -761,7 +767,7 @@ ended (item 7).
    decided at the beginning of this step;
 3. activate norms whose triggers occurred (item 1);
 4. judge the active norms, for each norm in this order: a deadline
-   that has passed, then the content, then `until:` (items 2, 3, 5, 9); so
+   that has passed, then the content, then `until:` (items 2 to 5, 9); so
    a violation by a passed deadline comes before a discharge at the same
    observation, and content before `until:`. A norm activated in step 3
    is judged in this step too, so content at its activation time
@@ -913,9 +919,9 @@ its norm in the **old** version:
 
 | `on_amendment:` | Effect |
 | --- | --- |
-| `carry_over` (default) | The instance continues under the norm with the same `id` in the new version, keeping its state, the time already elapsed against its deadline, the count of a norm with `limit:` (F.5, item 9), and the resumption time of a suspension with a period (F.5, item 7), whatever `for:` the powers of the new version have. It is `discharged` instead when the new version has no norm with that `id` or when that norm has a different `kind`. If the content changes, the instance is judged on the new content from this observation on, and its pending candidates (the candidates that step 4 has not yet judged, F.5, including one whose content was decided while the instance was suspended) are dropped; otherwise they are kept. If the elapsed time already exceeds the new deadline (elapsed time equal to it does not), the window has closed. An instance without a pending candidate is then decided when the new version takes effect, before step 1: an obligation, also a suspended one, becomes `violated`, and a prohibition, also a suspended one, becomes `fulfilled`. An instance with a pending candidate stays in force and gets no new candidate, and step 4 decides it when it judges its candidates, which for a suspended instance happens only after it is resumed: a candidate whose content holds fulfils an obligation or violates a prohibition, and when none holds the obligation becomes `violated` and the prohibition `fulfilled`. The verdict is thus the one that the new version gives when it applies from the start of the instance, whenever the pending candidates lie within the new window; a pending candidate outside it still counts, because it arose under the old version. A suspended instance with a pending candidate that is never resumed ends `pending` when the contract instance ends (F.5). |
+| `carry_over` (default) | The instance continues under the norm with the same `id` in the new version, keeping its state, the time already elapsed against its deadline, the count of a norm with `limit:` (F.5, item 9), and the resumption time of a suspension with a period (F.5, item 7), whatever `for:` the powers of the new version have. It is `discharged` instead when the new version has no norm with that `id` or when that norm has a different `kind`. If the content changes, the instance is judged on the new content from this observation on, and its pending candidates (the candidates that step 4 has not yet judged, F.5, including one whose content was decided while the instance was suspended) are dropped; otherwise they are kept. If the elapsed time already exceeds the new deadline (elapsed time equal to it does not), the window has closed. An instance without a pending candidate is then decided when the new version takes effect, before step 1: an obligation, also a suspended one, becomes `violated`, a prohibition, also a suspended one, becomes `fulfilled`, and a permission, also a suspended one, becomes `discharged`. An instance with a pending candidate stays in force and gets no new candidate, and step 4 decides it when it judges its candidates, which for a suspended instance happens only after it is resumed: a candidate whose content holds fulfils an obligation or violates a prohibition, and when none holds the obligation becomes `violated` and the prohibition `fulfilled`. The verdict is thus the one that the new version gives when it applies from the start of the instance, whenever the pending candidates lie within the new window; a pending candidate outside it still counts, because it arose under the old version. A suspended instance with a pending candidate that is never resumed ends `pending` when the contract instance ends (F.5). |
 | `discharge` | The instance is `discharged`. |
-| `transform: X` | The instance is `discharged`, and the norm `X` of the new version is activated if it is `inactive`, with the time already elapsed counted against its deadline (for an obligation or prohibition; for a permission or power the time has no effect). If `X` is not `inactive`, nothing more happens. |
+| `transform: X` | The instance is `discharged`, and the norm `X` of the new version is activated if it is `inactive`, with the time already elapsed counted against its deadline (for an obligation, prohibition or permission; for a power the time has no effect). If `X` is not `inactive`, nothing more happens. |
 
 The entries of the table are applied in the order in which the old
 version declares the norms, and before new norms are activated. When
@@ -971,8 +977,8 @@ A norms-aware processor MUST, in addition to existing checks:
   an index that the contract instance binds (`ROBOT[i]`); a wildcard or
   a range (`ROBOT[*]`, `ROBOT[1..3]`) is not allowed. They SHOULD name parties of the contract.
 - **N-4.** `deadline:` MUST be a `duration_lit` and is allowed only for
-  an obligation or a prohibition. `on_violation:` is allowed only for an
-  obligation or a prohibition.
+  an obligation, a prohibition or a permission. `on_violation:` is
+  allowed only for an obligation or a prohibition.
 - **N-5.** `effects:` is allowed only for a power, and a power MUST have
   at least one effect. Every name in `effects:` MUST be the `id` of a
   norm of the same contract other than the power itself. The keys of
@@ -2305,7 +2311,8 @@ of two quantities, arithmetic, `sum`, and `avg` (linear ones for every
 value, others over a given or assumed domain), and wildcard and range
 references in predicates, which
 F.5 reads as quantifiers or comprehensions; a content that is one bounded
-temporal operator over such predicates; deadlines; `until:`; counts-as
+temporal operator over such predicates; deadlines, also that of a
+permission, which discharges it; `until:`; counts-as
 rules with `if:`; powers and their effects; reparations; `limit: n`, as a
 count from 0 to n + 1 per norm instance (the state space grows by that
 factor); and `assume:`

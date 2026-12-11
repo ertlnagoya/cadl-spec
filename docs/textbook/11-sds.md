@@ -155,8 +155,9 @@ Read them together with these rules (Appendix M, M.2 and M.4):
 
 ### What the extension does not decide
 
-The keys are annotations: they change no verdict of a norm, no state machine and no generated
-monitor. `cadl` checks that what you wrote is consistent (every norm serves an interest, every legal
+The keys are annotations: they change no verdict of a norm and no state machine. A generated
+monitor only writes them next to a verdict of the norm ([Appendix M, M.9](../spec/appendix-m-purpose.md)).
+`cadl` checks that what you wrote is consistent (every norm serves an interest, every legal
 interest is measured, every cited source is in force on the day the version takes effect). It does
 not check that you read the law correctly, nor that the interest is the right one. Those judgements
 stay with the author, and a model records them through the roles above and through the decision
