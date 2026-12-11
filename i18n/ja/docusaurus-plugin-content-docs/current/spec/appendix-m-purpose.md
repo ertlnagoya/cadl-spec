@@ -219,7 +219,7 @@ basis_entry   = "source:" , identifier ,
 
 ## M.12 参照実装の状況 {/* #m12-reference-implementation-status */}
 
-`cadl` 0.3.52 から，参照実装は規則 M-0 から M-13（`cadl check`），M.6 の報告（`cadl purpose-report`），M.7 の指摘と M.11 の除外（`cadl amend-diff`），M.8 の影響（`cadl purpose-impact`），M.9 の IR への追加（`cadl sim-ir`）を実装する。キーは付録Jと同じく規範の AST の外に置く。提供しないもの：生成されるモニタの記録への法益と根拠の書き込み，CADL Explorer での表示，条項の文字列の前方一致ではなく構造による照合。
+`cadl` 0.3.52 から，参照実装は規則 M-0 から M-13（`cadl check`），M.6 の報告（`cadl purpose-report`），M.7 の指摘と M.11 の除外（`cadl amend-diff`），M.8 の影響（`cadl purpose-impact`），M.9 の IR への追加（`cadl sim-ir`）を実装する。キーは付録Jと同じく規範の AST の外に置く。`cadl` 0.3.56 から，`cadl norms-eval` と生成される Python と Rego のモニタは，違反の記録に規範の法益と根拠（M.9）を書く。Solidity のモニタの違反のイベントは，規範の id だけを示す。CADL Explorer は，バージョン 1.14.0 から報告，影響，指摘を表示する。提供しないもの：条項の文字列の前方一致ではなく構造による照合。
 
 ## M.13 未解決の点
 
